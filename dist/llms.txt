@@ -1,0 +1,19 @@
+# Ideal Fence LLC: website review mockup
+
+> A review version of Ideal Fence's homeowner website. The pages and quote form are not the production service; confirm current details with Ideal Fence before relying on them.
+
+Ideal Fence LLC is based at 500 Reynolds Drive, Kokomo, IN 46902. Call (765) 434-6170. The website explains fence services, material choices, and planning a yard and gates around daily use. The primary action is Request a Free Fence Quote. The published business website is https://idealfencellc.com/.
+
+## Start here
+
+- [Homepage Markdown alternate](/index.md): machine-readable summary of the homepage and key paths.
+- [Homepage](/): visual review experience.
+- [Fence services](/services/): installation, replacement/removal, gates, repair, and cleaning/staining/maintenance.
+- [Fence options](/fences/): privacy, vinyl, wood, aluminum, and chain-link.
+- [Compare fences](/compare-fences/): compare material and planning trade-offs.
+- [Our work](/resources/photo-gallery/): project imagery; verify job-specific details before reusing.
+- [Service areas](/indiana-fence-company/): approved city guides are subject to service-area confirmation.
+- [Why Ideal](/company/about-us/): the team and its approach.
+- [Request a quote](/contact/): form is a non-submitting preview.
+
+No MCP endpoint is provided by this static mockup. The canonical business identity is Ideal Fence LLC, not a separate office in each city. This review host is noindex.

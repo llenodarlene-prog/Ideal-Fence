@@ -33,7 +33,7 @@
   setMeta('meta[name="twitter:image"]', {name:'twitter:image'}, base + '/assets/' + image);
 
   const businessId = 'https://idealfencellc.com/#business';
-  const business = {'@type':'HomeAndConstructionBusiness','@id':businessId,name:'Ideal Fence LLC',url:'https://idealfencellc.com/',telephone:'+1-765-434-6170',address:{'@type':'PostalAddress',streetAddress:'500 Reynolds Drive',addressLocality:'Kokomo',addressRegion:'IN',postalCode:'46902',addressCountry:'US'}};
+  const business = {'@type':'HomeAndConstructionBusiness','@id':businessId,name:'Ideal Fence LLC',url:'https://idealfencellc.com/',telephone:'+1-765-434-6170',email:'sales@idealfencellc.com',sameAs:['https://maps.google.com/?cid=8844115001650385511'],address:{'@type':'PostalAddress',streetAddress:'500 Reynolds Drive',addressLocality:'Kokomo',addressRegion:'IN',postalCode:'46902',addressCountry:'US'}};
   const pageType = path==='/resources/photo-gallery/' ? 'CollectionPage' : path==='/company/about-us/' ? 'AboutPage' : path==='/contact/' ? 'ContactPage' : 'WebPage';
   const page = {'@type':pageType,'@id':url+'#webpage',url,name:document.title,description,isPartOf:{'@id':base+'/#website'},about:{'@id':businessId}};
   const graph = [business,{'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'Ideal Fence'},page];
