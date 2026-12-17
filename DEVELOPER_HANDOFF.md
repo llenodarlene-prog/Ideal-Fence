@@ -50,7 +50,7 @@ The final page graph uses schema.org `HomeAndConstructionBusiness` with `@id` `h
 | Content-Signal | Declared in `robots.txt`: search=yes, ai-input=yes, ai-train=no. Preview still has noindex. | Confirm business preference, host does not override the file, and production robots agrees with indexing policy. |
 | Complete business entity | Telephone, address, email, and verified Google Maps `sameAs` in static and rendered JSON-LD. | Compare NAP and profile URL with GBP; add only verified official profiles. |
 | Markdown resource | `/index.md` and `/llms.txt` are explicit static resources; homepage advertises an HTML alternate. | Keep content synchronized. Test direct `200` and `text/markdown` response for `/index.md`. |
-| Homepage Link header | `dist/_headers` declares `Link` to the Markdown alternate and llms.txt for a static asset host that honors it. | Test actual `/` response headers. If this host ignores `_headers`, configure the production proxy/CDN instead. |
+| Homepage Link header | `dist/_headers` declares `Link`, but the review host currently **does not emit it**. The HTML `<link rel="alternate">` does appear. | Configure the production proxy/CDN or server to emit an RFC 8288 `Link` header and verify it with `curl -I /`. Do not count the static rule alone as passing. |
 | Accept: text/markdown | **Not supported by this static build.** `/` remains HTML regardless of Accept. | Implement server/edge content negotiation: return the current Markdown representation with `Content-Type: text/markdown; charset=utf-8` for a Markdown Accept request, HTML otherwise, `Vary: Accept`, and the same canonical identity. Test both variants. |
 | MCP Server Card | **Not published:** this repository has no real MCP endpoint or tool capabilities. | If the team elects to offer MCP, implement and secure a stateless HTTP MCP endpoint first, test discovery/list/call and authentication, then publish a card at the adopted well-known path that accurately names that endpoint and supported capabilities. Verify HTTP 200 and card schema. A card advertising a nonexistent endpoint is harmful. SEP-1649 has evolved into the experimental SEP-2127 extension; verify the current path and schema before implementation. |
 
@@ -75,3 +75,7 @@ The review host is not the production domain. Never transfer the review host's `
 - MCP Server Card extension: https://github.com/modelcontextprotocol/ext-server-card
 
 This brief is a handoff for implementation, not approval of every mockup claim. Update it when the client confirms a process or changes the service offering.
+
+### Review-host verification on December 17, 2026
+
+`/index.md`, `/llms.txt`, and `/robots.txt` returned HTTP 200; `/index.md` had `Content-Type: text/markdown`. The homepage returned HTML to an `Accept: text/markdown` request and had no `Link` response header. The proposed MCP card path returned 404 because no server has been built. The rendered homepage schema contained telephone, address, email and the verified Google Maps `sameAs`. These are measured outcomes, not a claim that all six agent-readiness goals are complete.
