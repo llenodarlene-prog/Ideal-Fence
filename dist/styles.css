@@ -1510,3 +1510,20 @@ body:has(.hero) .home-materials .material-card .card-image{min-height:0}
 #main .local-setting .local-setting-grid h3{font-size:clamp(1.15rem,1.6vw,1.45rem);overflow-wrap:normal}
 #main .local-setting .local-proof{display:none}
 @media(max-width:800px){#main .editorial-section.city-prep .rich-two{grid-template-columns:minmax(0,1fr)}}
+
+/* Homepage fence choices: a true three-card row and centered two-card row. */
+body:has(.hero) .home-materials .material-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;align-items:stretch}
+body:has(.hero) .home-materials .material-grid>.home-fence-flip{flex:0 0 calc((100% - 2.5rem)/3);width:auto;min-width:0;height:400px;min-height:400px;display:block;padding:0;margin:0;border:0;background:transparent;box-shadow:none;box-sizing:border-box}
+body:has(.hero) .home-materials .home-fence-flip .flip-face{border-radius:12px}
+body:has(.hero) .home-materials .home-fence-flip .flip-front{background:#fff;color:#173654}
+body:has(.hero) .home-materials .home-fence-flip .flip-front img{width:100%;height:72%;min-height:0;object-fit:cover}
+body:has(.hero) .home-materials .home-fence-flip .flip-front-label{height:28%;min-height:0;padding:1.25rem 1.4rem;justify-content:center}
+body:has(.hero) .home-materials .home-fence-flip .flip-front-label h3{margin:0 0 .4rem;font-size:clamp(1.2rem,1.5vw,1.5rem)}
+body:has(.hero) .home-materials .home-fence-flip .flip-hint{margin:0;font-size:.9rem}
+body:has(.hero) .home-materials .home-fence-flip .flip-back{background:#173654;color:#fff;padding:1.45rem;align-items:flex-start}
+body:has(.hero) .home-materials .home-fence-flip .flip-back h3{color:#f4d437;font-size:1.4rem;margin:0 0 .85rem}
+body:has(.hero) .home-materials .home-fence-flip .flip-back p{color:#fff!important;font-size:.98rem;line-height:1.53;margin:0 0 1rem!important;overflow:visible!important}
+body:has(.hero) .home-materials .home-fence-flip .flip-cta{width:100%;margin-top:auto;white-space:normal}
+body:has(.hero) .home-materials .home-fence-flip .flip-return{color:#dce8f4}
+@media(max-width:900px){body:has(.hero) .home-materials .material-grid>.home-fence-flip{flex-basis:calc((100% - 1.25rem)/2);height:420px;min-height:420px}}
+@media(max-width:620px){body:has(.hero) .home-materials .material-grid>.home-fence-flip{flex-basis:100%;height:390px;min-height:390px}body:has(.hero) .home-materials .home-fence-flip .flip-back{padding:1.2rem}}
