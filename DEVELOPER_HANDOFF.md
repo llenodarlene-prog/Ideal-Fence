@@ -56,6 +56,31 @@ The final page graph uses schema.org `HomeAndConstructionBusiness` with `@id` `h
 
 The review host is not the production domain. Never transfer the review host's `noindex` state, preview copy, or mock form behavior blindly. Never enable `index` before final copy, image rights, links, schema, redirects, forms, and analytics are approved.
 
+### AI readiness completion plan
+
+**Definition of done:** Mark AI readiness complete only after all six checks below pass on the intended production hostname. Keep a dated record of the request, response status, relevant headers, and schema validation result in the release QA notes. A file in GitHub or a successful local test alone does not pass a live HTTP check.
+
+1. **Content use signal:** Serve a production `/robots.txt` with the business-approved `Content-Signal: search=yes, ai-input=yes, ai-train=no`. Confirm HTTP 200 and the directive in the response body. Keep crawl access consistent with production indexing policy; the review site's `noindex` is intentional and must not be copied to production.
+2. **Business identity and entity links:** On the homepage and applicable pages, expose one consistent `HomeAndConstructionBusiness` node with the verified telephone, postal address, email, canonical business URL, and `sameAs` for confirmed official profiles. Check the raw HTML and rendered JSON-LD, then compare the facts with Google Business Profile and the visible contact page. Add social profiles only after the owner confirms the URLs. Do not add a separate business entity for each service-area city.
+3. **Markdown representation:** Keep `/index.md` accurate as the homepage changes. In the production server or edge handler, inspect the `Accept` header at `/`: when `text/markdown` is an acceptable representation, return the Markdown with HTTP 200, `Content-Type: text/markdown; charset=utf-8`, and `Vary: Accept`. Serve the ordinary HTML response for browser requests. Preserve the same business facts and links in both representations. Test both requests and check that caches do not mix variants.
+4. **Homepage discovery header:** Emit an actual HTTP `Link` response header on `/`, such as `</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"`. Confirm it appears on the deployed HTML response and on the Markdown variant if both are served at `/`. The HTML alternate link remains useful but does not satisfy the HTTP-header check. This review host ignored `dist/_headers`, so a production edge/server configuration is required unless the chosen host demonstrably honors that file.
+5. **Working MCP service before a card:** Decide whether Ideal Fence actually needs callable agent tools. If yes, design the smallest safe read-only capability first, such as listing approved services/areas or retrieving a current page summary. Define data sources, freshness, rate limits, logging, error handling, and any authentication. Implement a real HTTPS MCP transport endpoint, then test initialization and the advertised tool/resource operations. Do not expose quote submission, customer information, pricing, or private files through MCP without separate authorization and security review.
+6. **Server Card discovery:** Only after step 5 works, publish the card at the agreed discovery URL, including the requested `/.well-known/mcp/server-card.json` if the selected client checks that path. Use the then-current MCP Server Card extension schema and accurately identify the server, version, HTTPS endpoint, protocol/transport, and supported capabilities. Test that the card returns HTTP 200 with valid JSON and that its endpoint responds as advertised. Record any compatibility alias needed because the experimental card path and schema may differ from the original SEP-1649 proposal.
+
+**Suggested release order:** Complete and validate the production identity and robots signal; deploy the Markdown and HTTP header handler; decide and implement MCP only if a real use case is approved; publish its card last. The web developer owns the server/edge and live-response tests. The SEO/content owner checks page parity, NAP, service-area accuracy, and content-use policy with James. The release owner signs off only when the evidence for every applicable check is attached.
+
+**Minimal live checks** (replace `HOST` with the actual production hostname; inspect response bodies as well as status):
+
+```bash
+curl -i https://HOST/robots.txt
+curl -i https://HOST/index.md
+curl -i -H 'Accept: text/html' https://HOST/
+curl -i -H 'Accept: text/markdown' https://HOST/
+curl -i https://HOST/.well-known/mcp/server-card.json
+```
+
+For `/`, compare the two `Content-Type` values, confirm `Vary: Accept` when negotiating, and inspect the `Link` header. For the MCP card, follow the declared endpoint and run real protocol operations; a 200 card by itself is insufficient. If the team decides not to run an MCP service, mark that requirement **not implemented by decision**, rather than complete.
+
 ## 7. Launch and acceptance checks
 
 1. Approve the service footprint, claims, owner photos and project captions, reviews, CTA wording, and form response process with James and Monica.
