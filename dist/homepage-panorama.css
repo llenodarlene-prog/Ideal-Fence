@@ -1,0 +1,206 @@
+/* Alternate homepage preview, loaded only with ?theme=panorama. */
+:root {
+  --panorama-frame: min(100% - clamp(1.25rem, 4vw, 4rem), 86rem);
+  --panorama-header: 76px;
+  --panorama-radius: clamp(1rem, 2vw, 1.5rem);
+}
+
+#site-header {
+  width: var(--panorama-frame);
+  margin: .75rem auto calc(-1 * var(--panorama-header));
+  border: 0;
+  border-radius: var(--panorama-radius) var(--panorama-radius) 0 0;
+  background: #111827ed;
+  color: var(--white);
+}
+
+#site-header .header-inner {
+  width: calc(100% - clamp(2.25rem, 6vw, 6rem));
+  min-height: var(--panorama-header);
+}
+
+#site-header .brand-location { color: #dce7fc; }
+
+#site-header .nav .nav-cta {
+  border-radius: 2rem;
+  padding-inline: 1rem;
+}
+
+#site-header .nav-parent-toggle:focus-visible,
+#site-header .brand:focus-visible,
+#main > .hero .actions a:focus-visible {
+  outline-color: var(--white);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+@media (min-width: 1051px) {
+  #site-header :is(.nav-parent-toggle, .nav > a:not(.nav-cta), .nav-parent-toggle .nav-chevron) {
+    color: var(--white);
+  }
+
+  #site-header :is(.nav-parent-toggle, .nav > a:not(.nav-cta)):hover,
+  #site-header .nav-parent-toggle[aria-expanded="true"] {
+    color: #c7d9ff;
+  }
+}
+
+#main > .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  width: var(--panorama-frame);
+  min-height: clamp(36rem, 49vw, 46rem);
+  margin-inline: auto;
+  padding: calc(var(--panorama-header) + 2.5rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
+  border-radius: var(--panorama-radius);
+  background: var(--ink);
+  color: var(--white);
+}
+
+#main > .hero .hero-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  aspect-ratio: auto;
+}
+
+#main > .hero .hero-photo img { object-position: center 48%; }
+
+#main > .hero .hero-photo::after {
+  content: "";
+  opacity: 1;
+  background: linear-gradient(90deg, #111827f5 0%, #111827d4 34%, #1118274d 65%, transparent 100%),
+    linear-gradient(0deg, #11182745, transparent 48%);
+}
+
+#main > .hero .hero-copy { z-index: 0; }
+
+#main > .hero .home-hero-location { color: #e8efff; }
+
+#main > .hero h1 {
+  max-width: 17ch;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  font-size: clamp(2.75rem, 5vw, 4.375rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+#main > .hero .hero-copy > p {
+  max-width: 46ch;
+  padding: 1rem 1.2rem;
+  border: 1px solid #ffffff59;
+  border-radius: 1rem;
+  background: #111827bd;
+  color: var(--white);
+}
+
+#main > .hero .actions a {
+  border-radius: 2rem;
+  padding-inline: 1.125rem;
+}
+
+#main > .hero .actions a:not([href="/contact/"]) {
+  border-color: #d7e4ff;
+  background: #111827bd;
+  color: var(--white);
+}
+
+#main > .hero .actions a:not([href="/contact/"]):hover { background: var(--ink); }
+
+#main .home-yard-needs { padding-block: clamp(2rem, 5vw, 4.5rem); }
+
+#main .home-yard-needs .choice-panel {
+  padding: clamp(1.125rem, 3vw, 2.75rem);
+  border: 0 !important;
+  border-radius: var(--panorama-radius);
+  background: var(--blue-soft) !important;
+}
+
+#main .home-yard-needs .choice-tab {
+  border-radius: .75rem;
+  background: var(--white);
+}
+
+#main .home-yard-needs .choice-tab[aria-selected="true"] {
+  border-color: var(--blue);
+  background: #f5f8ff;
+}
+
+#main .home-guide {
+  background: var(--white) !important;
+  color: var(--ink);
+}
+
+#main .home-guide-copy :is(h2, p) { color: var(--ink); }
+#main .home-guide-copy .text-link { color: var(--blue); }
+
+#main .home-guide-media figure,
+#main .home-materials .material-card,
+#main .home-proof-reviews .home-review-card {
+  overflow: hidden;
+  border-radius: var(--panorama-radius);
+  box-shadow: none;
+}
+
+#main .home-materials .material-card { background: var(--soft); }
+
+#main .home-video-chapter {
+  width: var(--panorama-frame);
+  margin-inline: auto;
+  border: 0;
+}
+
+#main .home-video-chapter-layout {
+  width: 100%;
+  padding: clamp(1.25rem, 4vw, 3.75rem);
+  border-radius: var(--panorama-radius);
+  background: var(--blue-soft);
+}
+
+#main .home-video-chapter iframe {
+  border-radius: var(--panorama-radius);
+  box-shadow: none;
+}
+
+#main .home-proof-reviews { background: var(--white) !important; }
+#main .home-proof-reviews .home-review-card { background: var(--soft); }
+
+#main > section:has(> .quote-banner, > .wrap > .quote-banner) {
+  background: var(--ink) !important;
+}
+
+@media (1050px < width <= 1200px) {
+  #site-header .header-inner {
+    width: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 1050px) {
+  :root { --panorama-header: 68px; }
+
+  #site-header .nav.open {
+    inset-inline: 0;
+    border-radius: 0 0 .75rem .75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  #main > .hero {
+    align-items: start;
+    min-height: 0;
+    padding-block: calc(var(--panorama-header) + 1.75rem) 6rem;
+  }
+
+  #main > .hero .hero-photo img { object-position: 62% center; }
+
+  #main > .hero .hero-photo::after {
+    background: linear-gradient(180deg, #111827f5 0%, #111827d4 62%, #11182725 100%);
+  }
+
+  #main > .hero h1 {
+    font-size: clamp(2.125rem, 7vw, 3.125rem);
+    text-wrap: pretty;
+  }
+}

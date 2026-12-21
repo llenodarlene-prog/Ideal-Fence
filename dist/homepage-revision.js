@@ -77,10 +77,10 @@
   material.querySelector('h2').textContent='Find the fence that fits your yard';
   material.querySelector('.section-header p').textContent='Choose the look and everyday use that suit your space. We’ll help you compare the details for your property.';
   const benefits=[
-    'Privacy and picket styles with routine cleaning to plan.',
-    'Natural character, with regular care to plan.',
-    'An ornamental boundary that keeps the view open.',
-    'A practical open boundary for everyday use.'
+    'Vinyl can make a patio feel more private or give a front yard an open picket edge. Compare the exact panel height, style, grade changes and gate openings. Ask what support system and cleaning routine are included in the plan for your property.',
+    'Wood brings natural character and several ways to shape the view, including close boards and overlapping patterns. Talk through the look from both sides, how the line follows the ground, where gates belong and what finish care you can plan over time.',
+    'Aluminum defines the yard without blocking the landscape. Check picket spacing, the lower gap on slopes and the gates you will use each day. If it surrounds a pool, confirm the complete barrier and local requirements for your specific address.',
+    'Chain-link is a practical way to enclose a usable space while keeping the view open. Compare mesh, height, coating and lower clearance, then plan corners and gate width around pets, people and equipment. Review the full framework in the written quote.'
   ];
   material.querySelectorAll('.material-card p').forEach((p,i)=>p.textContent=benefits[i]);
   material.querySelectorAll('.material-card .text-link').forEach((a,i)=>a.textContent=['Explore Vinyl Fences','Explore Wood Fences','Explore Aluminum Fences','Explore Chain-Link Fences'][i]);

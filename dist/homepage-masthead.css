@@ -1,0 +1,227 @@
+/* Loaded on the homepage only. Shared navigation behavior lives in app.js. */
+:root {
+  --masthead-gutter: clamp(1.25rem, 4vw, 3rem);
+  --masthead-width: 77.5rem;
+}
+
+#site-header {
+  color: var(--ink);
+  border-bottom-color: #e1e5eb;
+}
+
+#site-header .header-inner {
+  width: min(100% - var(--masthead-gutter) * 2, var(--masthead-width));
+  min-height: 76px;
+  gap: 1rem;
+}
+
+#site-header .brand-image {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+#site-header .brand-location {
+  font: 700 .76rem var(--font-body);
+  letter-spacing: .045em;
+  text-transform: none;
+}
+
+#site-header .nav :is(a, .nav-parent-toggle) {
+  font-weight: 600;
+}
+
+#site-header .nav :is(a, .nav-parent-toggle):hover,
+#site-header .nav-parent-toggle[aria-expanded="true"],
+#site-header .nav-chevron {
+  color: var(--blue);
+}
+
+#site-header .nav-submenu {
+  border-radius: .75rem;
+  border-top-color: #dce2ea;
+  box-shadow: 0 12px 28px #1118271a;
+}
+
+#site-header .nav .nav-cta,
+#main > .hero .actions a {
+  min-height: 48px;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  font: 700 var(--size-button)/1.2 var(--font-body);
+  transform: none;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+
+#site-header .nav .nav-cta,
+#main > .hero .actions a[href="/contact/"] {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+#site-header .nav .nav-cta:hover,
+#main > .hero .actions a[href="/contact/"]:hover {
+  color: #fff;
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+#site-header :is(a, button):focus-visible,
+#main > .hero .actions a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+#main > .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: center;
+  min-height: 0;
+  padding-block: clamp(2rem, 4vw, 4rem);
+  padding-inline: max(var(--masthead-gutter), calc((100% - var(--masthead-width)) / 2));
+  color: var(--ink);
+  background: var(--soft);
+}
+
+#main > .hero .hero-copy {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#main > .hero .home-hero-location {
+  margin-bottom: 1.25rem;
+  padding-inline-start: .75rem;
+  border-inline-start: 3px solid var(--yellow);
+  color: #374151;
+  font: 700 .875rem/1.45 var(--font-body);
+}
+
+#main > .hero h1 {
+  max-width: 18ch;
+  margin-bottom: 1.125rem;
+  color: var(--ink);
+  font: 700 var(--size-h1)/1.12 var(--font-head);
+  letter-spacing: -.04em;
+  text-shadow: none;
+  text-wrap: pretty;
+}
+
+#main > .hero .hero-copy > p {
+  max-width: 43ch;
+  margin-bottom: 1.75rem;
+  color: #374151;
+  font-size: var(--size-body);
+  line-height: 1.55;
+  text-shadow: none;
+}
+
+#main > .hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+#main > .hero .actions a:not([href="/contact/"]) {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: transparent;
+}
+
+#main > .hero .actions a:not([href="/contact/"]):hover {
+  background: var(--blue-soft);
+}
+
+#main > .hero .hero-photo {
+  position: relative;
+  z-index: auto;
+  inset: auto;
+  min-height: 0;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #dbe2e8;
+}
+
+#main > .hero .hero-photo img {
+  object-position: center 56%;
+}
+
+#main > .hero .hero-photo::after {
+  content: none;
+}
+
+@media (max-width: 1050px) {
+  #site-header .header-inner {
+    min-height: 68px;
+  }
+
+  #site-header .brand-image {
+    width: 46px;
+    height: 46px;
+  }
+
+  #site-header .menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 1px solid #dbe2e8;
+    border-radius: .5rem;
+    background: var(--soft);
+  }
+
+  #site-header .menu-toggle span {
+    width: 18px;
+    margin: 0;
+    border-radius: 1px;
+    background: var(--ink);
+  }
+
+  #site-header .nav.open {
+    padding-inline: var(--masthead-gutter);
+    max-height: min(75dvh, 36rem);
+  }
+
+  #site-header .nav-submenu {
+    box-shadow: none;
+  }
+
+  #site-header .nav .nav-cta {
+    margin-top: .75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  #main > .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  #main > .hero .hero-photo {
+    aspect-ratio: 3 / 2;
+    border-radius: .75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #main > .hero .actions {
+    align-self: stretch;
+  }
+
+  #main > .hero .actions a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-header .nav .nav-cta,
+  #main > .hero .actions a {
+    transition: none;
+  }
+}

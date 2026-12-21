@@ -20,7 +20,7 @@
     const materials=main.querySelector('.home-materials .material-grid');
     if(materials&&materials.children.length===4){
       const privacy=document.createElement('article');privacy.className='material-card home-privacy-card';
-      privacy.innerHTML='<a class="card-image" href="/fences/privacy-fence/" aria-label="Explore Privacy Fences"><img src="/assets/gallery_vinyl.jpg" alt="Residential privacy fence around a yard" loading="lazy"></a><div class="card-body"><h3>Privacy fences.</h3><p>Screen the view into the space you use most. Compare wood and solid vinyl around your sightline.</p><a class="text-link" href="/fences/privacy-fence/">Explore Privacy Fences</a></div>';
+      privacy.innerHTML='<a class="card-image" href="/fences/privacy-fence/" aria-label="Explore Privacy Fences"><img src="/assets/gallery_vinyl.jpg" alt="Residential privacy fence around a yard" loading="lazy"></a><div class="card-body"><h3>Privacy fences.</h3><p>Privacy starts with the sightline you want to change. A patio may need a different screen from a full property edge. Compare solid vinyl and wood options at the same height and fence line, including the view from higher ground, gate access and ongoing care.</p><a class="text-link" href="/fences/privacy-fence/">Explore Privacy Fences</a></div>';
       materials.append(privacy);
     }
     main.querySelector('.home-project-copy a')?.remove();
