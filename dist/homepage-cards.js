@@ -37,12 +37,7 @@
   function mountHeroVideo() {
     const photo = hero.querySelector('.hero-photo');
     const fallback = photo.querySelector('img');
-    const poster = document.createElement('picture');
-    const desktopPoster = document.createElement('source');
-    desktopPoster.media = '(width > 760px)';
-    desktopPoster.srcset = '/assets/ideal-fence-hero-opening.webp';
-    fallback.replaceWith(poster);
-    poster.append(desktopPoster, fallback);
+    fallback.alt = 'A fenced residential yard';
 
     const background = document.createElement('video');
     const control = document.createElement('button');
@@ -65,8 +60,9 @@
     photo.append(background);
 
     function playVideo() {
-      const version = mobile.matches ? 'mobile' : 'desktop';
-      const source = `/assets/ideal-fence-hero-bg-${version}.mp4`;
+      const source = mobile.matches
+        ? '/assets/ideal-fence-hero-bg-mobile.mp4?rev=hero-hd'
+        : '/assets/ideal-fence-hero-bg-desktop.mp4?rev=hero-hd';
       if (background.getAttribute('src') !== source) {
         background.classList.remove('is-visible');
         background.src = source;
@@ -582,6 +578,12 @@
     if (slide.pathname === '/fences/wood-fence/') {
       image.src = '/assets/cedar-steel-post-cutaway.webp';
       image.alt = 'Cedar fence cutaway showing boards, rails, and steel posts above and below ground';
+    } else if (slide.pathname === '/fences/aluminum-fence/') {
+      image.src = '/assets/aluminum-ibeam-post-cutaway.webp';
+      image.alt = 'Aluminum fence cutaway showing a picket panel and I-beam posts above and below ground';
+    } else if (slide.pathname === '/fences/chain-link-fence/') {
+      image.src = '/assets/chain-link-steel-post-cutaway.webp?rev=black-finish';
+      image.alt = 'Black chain-link fence cutaway with illustrative dimensions: six feet center to center, four feet fence height, and three feet above and below ground.';
     }
     const label = document.createElement('span');
     label.textContent = name;
@@ -935,9 +937,6 @@
         if (!isIntersecting) return;
         sectionObserver.unobserve(target);
         if (!target.matches(':focus-within')) target.classList.add('cards-reveal-in');
-        if (target === hero) {
-          if (!header.matches(':focus-within')) header.classList.add('cards-reveal-in');
-        }
       });
     }, { rootMargin: '0px 0px -80px 0px' });
 
@@ -946,9 +945,6 @@
       event.target.closest('.cards-reveal-in')?.classList.remove('cards-reveal-in');
     });
 
-    markRevealItem(brand, 0);
-    header.querySelectorAll('.menu-toggle, .nav > :not(.nav-cta)').forEach(item => markRevealItem(item, 1));
-    markRevealItem(header.querySelector('.nav-cta'), 2);
     [heroRating, heading, heroCopy.querySelector('.actions'), heroBottom].forEach((item, index) => {
       markRevealItem(item, index + 3);
     });
@@ -969,47 +965,4 @@
     });
   }
 
-  const backToTop = document.createElement('button');
-  backToTop.id = 'if-top';
-  backToTop.type = 'button';
-  backToTop.inert = true;
-  backToTop.setAttribute('aria-label', 'Back to top');
-  // Fence artwork from the supplied mockup.
-  backToTop.innerHTML = `
-    <span class="if-top-card">
-    <svg viewBox="0 0 68 68" width="46" height="46" aria-hidden="true" style="display: block; overflow: visible">
-    <defs><clipPath id="ifTopClip"><path d="M11 36 L16 30 L21 36 V60 H11 Z"/><path d="M23 30 L28 24 L33 30 V60 H23 Z"/><path d="M35 30 L40 24 L45 30 V60 H35 Z"/><path d="M47 36 L52 30 L57 36 V60 H47 Z"/></clipPath></defs>
-    <path class="if-top-chev" d="M27 14 L34 7 L41 14" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="6" y="38" width="56" height="4" rx="1" fill="#111827"/><rect x="6" y="51" width="56" height="4" rx="1" fill="#111827"/>
-    <g fill="#FFFFFF" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"><path class="if-pk if-pk0" d="M11 36 L16 30 L21 36 V60 H11 Z"/><path class="if-pk if-pk1" d="M23 30 L28 24 L33 30 V60 H23 Z"/><path class="if-pk if-pk2" d="M35 30 L40 24 L45 30 V60 H35 Z"/><path class="if-pk if-pk3" d="M47 36 L52 30 L57 36 V60 H47 Z"/></g>
-    <g clip-path="url(#ifTopClip)"><rect id="if-top-fill" x="0" y="20" width="68" height="40" fill="#1D4ED8" style="transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0)"/></g>
-    <g fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"><path class="if-pk if-pko if-pk0" d="M11 36 L16 30 L21 36 V60 H11 Z"/><path class="if-pk if-pko if-pk1" d="M23 30 L28 24 L33 30 V60 H23 Z"/><path class="if-pk if-pko if-pk2" d="M35 30 L40 24 L45 30 V60 H35 Z"/><path class="if-pk if-pko if-pk3" d="M47 36 L52 30 L57 36 V60 H47 Z"/></g>
-    <rect x="4" y="60" width="60" height="2.5" rx="1.25" fill="#111827"/>
-    </svg>
-    </span>
-    <span class="if-top-label">Back to top</span>`;
-  footer.after(backToTop);
-
-  const progressFill = backToTop.querySelector('#if-top-fill');
-  let topFrame = 0;
-  function updateBackToTop() {
-    topFrame = 0;
-    const position = Math.max(0, window.scrollY);
-    const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const isVisible = position > 600;
-    backToTop.classList.toggle('show', isVisible);
-    backToTop.inert = !isVisible;
-    progressFill.style.transform = `scaleY(${Math.min(1, position / scrollRange)})`;
-  }
-  function scheduleBackToTop() {
-    if (!topFrame) topFrame = requestAnimationFrame(updateBackToTop);
-  }
-  backToTop.addEventListener('click', () => {
-    brand.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  });
-  window.addEventListener('scroll', scheduleBackToTop, { passive: true });
-  window.addEventListener('resize', scheduleBackToTop);
-  new ResizeObserver(scheduleBackToTop).observe(document.body);
-  updateBackToTop();
 })();

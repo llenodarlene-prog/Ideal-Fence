@@ -12,7 +12,18 @@ function header(kicker,title,description,photo,photoAlt){return `<section class=
 function banner(title,body){return `<section class="wrap section"><div class="quote-banner"><div><div class="eyebrow light">Your next step</div><h2>${title}</h2><p>${body}</p></div>${button('Request a free quote','/contact/','button-yellow')}</div></section>`}
 function card(m){return `<article class="material-card"><a class="card-image" href="/fences/${m.slug}/">${img(m.img,`${m.name} fence example from Ideal Fence's site assets`)}</a><div class="card-body"><span class="tag">${m.tag}</span><h3>${m.name} fencing</h3><p>${m.short}</p><a class="text-link" href="/fences/${m.slug}/">Explore ${m.name.toLowerCase()}</a></div></article>`}
 function faq(items){return `<div class="accordion">${items.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`}
-function home(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow light">Building fences since 2001 · Kokomo, Indiana</div><h1>A fence that fits your life.</h1><p>Start with what you want your yard to do. We’ll help you compare materials, plan the details and take the next step with confidence.</p><div class="actions">${button('Request a free quote','/contact/','button-yellow')}${button('Explore fence options','/fences/','button-ghost')}</div><div class="hero-proof"><span><b>Vinyl · Wood · Aluminum · Chain-link</b></span><i></i><span>Serving Kokomo and North Central Indiana</span></div></div><div class="hero-photo">${img('hero.jpg','Black aluminum pool fence with a white vinyl privacy fence behind it','eager')}<span class="photo-caption">A yard made for the way you use it</span></div></section>
+function homeHeroImage() {
+  if (document.documentElement.dataset.homepageTheme !== 'cards') {
+    return img('hero.jpg', 'Black aluminum pool fence with a white vinyl privacy fence behind it', 'eager');
+  }
+  const desktopPoster = '/assets/ideal-fence-hero-opening.webp?rev=hero-hd';
+  return `<picture>
+    <source media="(max-width: 760px)" srcset="/assets/ideal-fence-hero-opening-mobile.webp?rev=hero-hd" width="864" height="1080">
+    <source media="(width > 760px)" srcset="${desktopPoster}">
+    <img src="${desktopPoster}" alt="A fenced residential yard" fetchpriority="high" width="1920" height="1080">
+  </picture>`;
+}
+function home(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow light">Building fences since 2001 · Kokomo, Indiana</div><h1>A fence that fits your life.</h1><p>Start with what you want your yard to do. We’ll help you compare materials, plan the details and take the next step with confidence.</p><div class="actions">${button('Request a free quote','/contact/','button-yellow')}${button('Explore fence options','/fences/','button-ghost')}</div><div class="hero-proof"><span><b>Vinyl · Wood · Aluminum · Chain-link</b></span><i></i><span>Serving Kokomo and North Central Indiana</span></div></div><div class="hero-photo">${homeHeroImage()}<span class="photo-caption">A yard made for the way you use it</span></div></section>
 <div class="wrap choice-panel"><div class="choice-head"><h2>What would a fence do for you?</h2><span>Choose a priority to see a useful starting point.</span></div><div class="choice-tabs" role="tablist" aria-label="Fence goals"><button class="choice-tab" role="tab" aria-selected="true" data-goal="privacy">More privacy <span>＋</span></button><button class="choice-tab" role="tab" aria-selected="false" data-goal="pets">Room for pets <span>＋</span></button><button class="choice-tab" role="tab" aria-selected="false" data-goal="pool">Pool planning <span>＋</span></button><button class="choice-tab" role="tab" aria-selected="false" data-goal="view">Keep the view <span>＋</span></button></div><div class="choice-result" id="choice-result" role="tabpanel" aria-live="polite"></div></div>
 <section class="section"><div class="wrap split"><div><div class="eyebrow">The right starting point</div><h2>Choose the job before the look.</h2><p class="lead">A fence is part of how you use your yard. Begin with privacy, access, pets and the view you want to keep. Then compare the materials and details that can make that plan work.</p><ul class="feature-list"><li><div><strong>Plan the whole boundary.</strong><span>Height, ground gaps and gates matter alongside the panels.</span></div></li><li><div><strong>Compare the real tradeoffs.</strong><span>Look at appearance, care and the written installation scope.</span></div></li><li><div><strong>Ask before deciding.</strong><span>You do not need a finished layout to start a conversation.</span></div></li></ul>${button('Compare fence materials','/compare-fences/')}</div><div class="visual tall">${img('vinyl.jpg','White vinyl privacy fence surrounding a green yard')}<span class="visual-label">Your goal shapes the plan.</span></div></div></section>
 <section class="section section-soft"><div class="wrap"><div class="section-header"><div class="eyebrow">Explore by need</div><h2>What matters most in your yard?</h2><p>There is no single answer for every property. These are useful ways into the decision.</p></div><div class="goal-grid"><article class="goal-card"><div class="symbol">▣</div><h3>A place that feels more private</h3><p>Think about the patio, the view from inside the house, fence height and changes in grade.</p><a class="text-link" href="/fences/privacy-fence/">Plan for privacy</a></article><article class="goal-card"><div class="symbol">◯</div><h3>Room for the dog</h3><p>Talk through openings, bottom clearance, gates and how your dog uses the space.</p><a class="text-link" href="/fences/">Explore fence options</a></article><article class="goal-card"><div class="symbol">◇</div><h3>A boundary with an open view</h3><p>See how aluminum and chain-link define the yard while keeping the landscape visible.</p><a class="text-link" href="/compare-fences/">Compare open styles</a></article></div></div></section>
@@ -53,7 +64,102 @@ document.querySelector('#main').innerHTML=(route[path]||(()=>`${header('Page not
 document.querySelectorAll(`.nav a[href="${path}"]`).forEach(x=>x.classList.add('active'));
 const menu=document.querySelector('#menu-toggle');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.setAttribute('aria-label',open?'Open menu':'Close menu');document.querySelector('#primary-nav').classList.toggle('open',!open)});
 window.addEventListener('scroll',()=>document.querySelector('#site-header').classList.toggle('scrolled',scrollY>10),{passive:true});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('#site-header');
+  const inner = header.querySelector('.header-inner');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  header.querySelectorAll('nav a').forEach(link => {
+    if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  });
+
+  function updateStickyNav() {
+    frame = 0;
+    const isSticky = header.classList.contains('has-sticky-nav');
+    const pastHeader = header.getBoundingClientRect().bottom <= 0;
+    if (pastHeader === isSticky) return;
+    if (pastHeader) {
+      header.classList.remove('sticky-nav-entering');
+      header.style.setProperty('--sticky-header-height', `${header.offsetHeight}px`);
+    }
+    header.classList.toggle('has-sticky-nav', pastHeader);
+  }
+
+  function scheduleStickyNav() {
+    if (!frame) frame = requestAnimationFrame(updateStickyNav);
+  }
+
+  header.classList.add('sticky-nav-ready');
+  if (window.self === window.top && window.scrollY === 0 && !reducedMotion.matches) {
+    header.classList.add('sticky-nav-entering');
+    inner.addEventListener('animationend', event => {
+      if (event.animationName === 'header-nav-arrive') header.classList.remove('sticky-nav-entering');
+    });
+    header.addEventListener('focusin', () => header.classList.remove('sticky-nav-entering'), { once: true });
+  }
+  window.addEventListener('scroll', scheduleStickyNav, { passive: true });
+  window.addEventListener('resize', () => {
+    if (header.classList.contains('has-sticky-nav')) {
+      header.classList.remove('has-sticky-nav');
+      header.style.setProperty('--sticky-header-height', `${header.offsetHeight}px`);
+      header.classList.add('has-sticky-nav');
+    }
+    scheduleStickyNav();
+  });
+  window.addEventListener('pageshow', scheduleStickyNav);
+  updateStickyNav();
+});
 const goalContent={privacy:['Start with privacy','Look at vinyl privacy panels and wood layouts, then identify the exact view you want screened.','/fences/privacy-fence/','Plan a privacy fence'],pets:['Plan the whole enclosure','Consider your dog’s size and habits, bottom clearance, openings and gate latches alongside the material.','/fences/','Explore fence options'],pool:['Plan the full barrier','A pool plan needs fence, gate and access details reviewed against the requirements for your address.','/compare-fences/','Compare options'],view:['Keep the landscape open','Aluminum and chain-link can define a space while keeping sightlines through the fence.','/compare-fences/','Compare open styles']};
 const result=document.querySelector('#choice-result');function setGoal(key){if(!result)return;let [h,b,href,label]=goalContent[key];result.innerHTML=`<div><h3>${h}</h3><p>${b}</p></div><div class="actions"><a class="text-link" href="${href}">${label}</a></div>`;document.querySelectorAll('.choice-tab').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.goal===key)))}if(result){setGoal('privacy');document.querySelectorAll('.choice-tab').forEach(x=>x.addEventListener('click',()=>setGoal(x.dataset.goal)))}
 document.querySelectorAll('.filter-button').forEach(x=>x.addEventListener('click',()=>{const f=x.dataset.filter;document.querySelectorAll('.filter-button').forEach(b=>b.setAttribute('aria-pressed',String(b===x)));document.querySelectorAll('.gallery-item').forEach(item=>item.hidden=f!=='all'&&item.dataset.type!==f)}));
 document.querySelector('#quote-form')?.addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;document.querySelector('#form-message').hidden=false;document.querySelector('#form-message').scrollIntoView({behavior:'smooth',block:'center'})});
+
+(() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const backToTop = document.createElement('button');
+  backToTop.id = 'if-top';
+  backToTop.type = 'button';
+  backToTop.inert = true;
+  backToTop.setAttribute('aria-label', 'Back to top');
+  // Fence artwork from the supplied mockup.
+  backToTop.innerHTML = `
+    <span class="if-top-card">
+    <svg viewBox="0 0 68 68" width="46" height="46" aria-hidden="true" style="display: block; overflow: visible">
+    <defs><clipPath id="ifTopClip"><path d="M11 36 L16 30 L21 36 V60 H11 Z"/><path d="M23 30 L28 24 L33 30 V60 H23 Z"/><path d="M35 30 L40 24 L45 30 V60 H35 Z"/><path d="M47 36 L52 30 L57 36 V60 H47 Z"/></clipPath></defs>
+    <path class="if-top-chev" d="M27 14 L34 7 L41 14" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="6" y="38" width="56" height="4" rx="1" fill="#111827"/><rect x="6" y="51" width="56" height="4" rx="1" fill="#111827"/>
+    <g fill="#FFFFFF" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"><path class="if-pk if-pk0" d="M11 36 L16 30 L21 36 V60 H11 Z"/><path class="if-pk if-pk1" d="M23 30 L28 24 L33 30 V60 H23 Z"/><path class="if-pk if-pk2" d="M35 30 L40 24 L45 30 V60 H35 Z"/><path class="if-pk if-pk3" d="M47 36 L52 30 L57 36 V60 H47 Z"/></g>
+    <g clip-path="url(#ifTopClip)"><rect id="if-top-fill" x="0" y="20" width="68" height="40" fill="#1D4ED8" style="transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0)"/></g>
+    <g fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"><path class="if-pk if-pko if-pk0" d="M11 36 L16 30 L21 36 V60 H11 Z"/><path class="if-pk if-pko if-pk1" d="M23 30 L28 24 L33 30 V60 H23 Z"/><path class="if-pk if-pko if-pk2" d="M35 30 L40 24 L45 30 V60 H35 Z"/><path class="if-pk if-pko if-pk3" d="M47 36 L52 30 L57 36 V60 H47 Z"/></g>
+    <rect x="4" y="60" width="60" height="2.5" rx="1.25" fill="#111827"/>
+    </svg>
+    </span>
+    <span class="if-top-label">Back to top</span>`;
+  document.body.append(backToTop);
+
+  const progressFill = backToTop.querySelector('#if-top-fill');
+  let topFrame = 0;
+  function updateBackToTop() {
+    topFrame = 0;
+    const position = Math.max(0, window.scrollY);
+    const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const isVisible = position > 600;
+    backToTop.classList.toggle('show', isVisible);
+    backToTop.inert = !isVisible;
+    progressFill.style.transform = `scaleY(${Math.min(1, position / scrollRange)})`;
+  }
+  function scheduleBackToTop() {
+    if (!topFrame) topFrame = requestAnimationFrame(updateBackToTop);
+  }
+  backToTop.addEventListener('click', () => {
+    document.querySelector('#site-header .brand')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+  window.addEventListener('scroll', scheduleBackToTop, { passive: true });
+  window.addEventListener('resize', scheduleBackToTop);
+  new ResizeObserver(scheduleBackToTop).observe(document.body);
+  window.addEventListener('pageshow', scheduleBackToTop);
+  updateBackToTop();
+})();
