@@ -62,8 +62,49 @@
 }
 .filter-button[aria-pressed="true"] .ow-filter-count { background: var(--yellow); color: var(--ink); }
 #project-gallery .gallery { gap: clamp(.9rem, 1.5vw, 1.35rem); align-items: stretch; }
-.ow-gallery-card { overflow: hidden; border-radius: var(--cards-radius); }
+.ow-gallery-card { border: 0; perspective: 1100px; }
+.ow-gallery-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.ow-gallery-card.is-flipped .ow-gallery-inner { transform: rotateY(180deg); }
+.ow-gallery-front, .ow-gallery-back {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--cards-radius);
+  backface-visibility: hidden;
+}
+.ow-gallery-front { background: var(--white); }
+.ow-gallery-back {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .75rem;
+  padding: 3.1rem clamp(1.2rem, 2.3vw, 2rem) 1.4rem;
+  border-color: #ffffff25;
+  background: radial-gradient(ellipse at 0% 100%, #1b2e63, transparent 70%), var(--ink);
+  color: var(--white);
+  transform: rotateY(180deg);
+}
+.ow-gallery-back h3 { margin: 0; color: var(--yellow); }
+.ow-gallery-back p { margin: 0; color: #edf2ff; font-size: .95rem; }
 .ow-gallery-open {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffffff56;
+  border-radius: 2rem;
+  background: #ffffff18;
+  color: var(--white);
+  padding: .4rem .4rem .4rem .9rem;
+  font-weight: 750;
+}
+.ow-gallery-open::after { background: var(--white); color: var(--ink); }
+.ow-gallery-photo {
   position: relative;
   display: block;
   width: 100%;
@@ -73,8 +114,23 @@
   border: 0;
   background: var(--soft);
 }
-.ow-gallery-open img { height: 100%; aspect-ratio: auto; }
-.ow-gallery-open:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
+.ow-gallery-photo img { height: 100%; aspect-ratio: auto; }
+.ow-gallery-photo:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
+.ow-card-turn {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #111827b8;
+  color: var(--white);
+  font-size: 1rem;
+}
 .ow-gallery-tag {
   position: absolute;
   top: .9rem;
@@ -197,8 +253,10 @@
   .work-card-theme #main .installation-scope-grid .flip-front { --scope-card-caption: 6.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ow-gallery-open img { transition: transform .35s ease; }
-  .ow-gallery-open:is(:hover,:focus-visible) img { transform: scale(1.035); }
+  .ow-gallery-inner { transition: transform .6s cubic-bezier(.2,.75,.2,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ow-gallery-inner { transition: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ow-section *, .ow-section *::before, .ow-section *::after { transition: none !important; animation: none !important; }
@@ -301,6 +359,7 @@
 .ow-chip.is-on { border-color: #1D4ED8; color: #1D4ED8; }
 .ow-chip.is-on i { background: #EAB308; }
 /* ---------- our work: keep or change ---------- */
+.ow-kc { position: relative; isolation: isolate; }
 .ow-kc .ow-shot::after {
   content: "";
   position: absolute;

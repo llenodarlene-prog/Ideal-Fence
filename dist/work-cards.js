@@ -61,7 +61,7 @@
   }
 
   const materials = { vinyl: 'Vinyl', wood: 'Wood', aluminum: 'Aluminum' };
-  const projects = [...gallery.querySelectorAll('.gallery-item')].map(original => {
+  const projects = [...gallery.querySelectorAll('.gallery-item')].map((original, position) => {
     const card = document.createElement('article');
     card.className = 'gallery-item ow-gallery-card';
     card.dataset.type = original.dataset.type;
@@ -69,18 +69,85 @@
     const title = caption.querySelector('h3').textContent.trim();
     const image = original.querySelector('img');
     const notes = original.querySelector('.gallery-flip-back p')?.textContent ?? caption.querySelector('p').textContent;
-    const button = document.createElement('button');
-    button.className = 'ow-gallery-open';
-    button.type = 'button';
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-label', `View project photo: ${title}`);
+    const inner = document.createElement('div');
+    inner.className = 'ow-gallery-inner';
+    const front = document.createElement('div');
+    front.className = 'ow-gallery-front';
+    const back = document.createElement('div');
+    back.className = 'ow-gallery-back';
+    back.id = `ow-project-notes-${position + 1}`;
+    back.inert = true;
+    const flip = document.createElement('button');
+    flip.className = 'ow-gallery-photo';
+    flip.type = 'button';
+    flip.setAttribute('aria-label', `See project notes for ${title}`);
+    flip.setAttribute('aria-controls', back.id);
+    flip.setAttribute('aria-expanded', 'false');
     const tag = document.createElement('span');
     tag.className = 'ow-gallery-tag';
     tag.textContent = materials[card.dataset.type];
-    button.append(image, tag);
-    card.append(button, caption);
+    const flipIcon = document.createElement('span');
+    flipIcon.className = 'ow-card-turn';
+    flipIcon.setAttribute('aria-hidden', 'true');
+    flipIcon.textContent = '↻';
+    flip.append(image, tag, flipIcon);
+    front.append(flip, caption);
+
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const details = document.createElement('p');
+    details.textContent = notes;
+    const backButton = document.createElement('button');
+    backButton.className = 'ow-card-turn';
+    backButton.type = 'button';
+    backButton.textContent = '↻';
+    backButton.setAttribute('aria-label', `Return to the photo for ${title}`);
+    const button = document.createElement('button');
+    button.className = 'ow-gallery-open cards-arrow';
+    button.type = 'button';
+    button.textContent = 'View full photo';
+    button.setAttribute('aria-haspopup', 'dialog');
+    back.append(backButton, heading, details, button);
+    inner.append(front, back);
+    card.append(inner);
     original.replaceWith(card);
     const project = { card, image, title, notes };
+    let pinned = false;
+    let hovered = false;
+
+    function showBack(show, moveFocus = false) {
+      const visibleFace = show ? back : front;
+      const hiddenFace = show ? front : back;
+      visibleFace.inert = false;
+      card.classList.toggle('is-flipped', show);
+      flip.setAttribute('aria-expanded', String(show));
+      if (moveFocus) (show ? backButton : flip).focus({ preventScroll: true });
+      hiddenFace.inert = true;
+    }
+
+    flip.addEventListener('click', () => {
+      pinned = true;
+      showBack(true, true);
+    });
+    function returnToFront() {
+      pinned = false;
+      showBack(false, true);
+    }
+    backButton.addEventListener('click', returnToFront);
+    back.addEventListener('keydown', event => {
+      if (event.key === 'Escape') returnToFront();
+    });
+    card.addEventListener('pointerenter', event => {
+      hovered = event.pointerType === 'mouse';
+      if (hovered && !front.contains(document.activeElement)) showBack(true);
+    });
+    card.addEventListener('pointerleave', () => {
+      hovered = false;
+      if (!pinned && !back.contains(document.activeElement) && opener !== button) showBack(false);
+    });
+    back.addEventListener('focusout', () => queueMicrotask(() => {
+      if (!hovered && !pinned && !back.contains(document.activeElement) && opener !== button) showBack(false);
+    }));
     button.addEventListener('click', () => {
       opener = button;
       activeProjects = projects.filter(item => !item.card.hidden);
@@ -116,7 +183,10 @@
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  dialog.addEventListener('close', () => {
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  });
 
   const template = document.querySelector('#work-sections-template');
   const previousRead = section.nextElementSibling;
