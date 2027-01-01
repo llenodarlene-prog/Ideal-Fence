@@ -21,9 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?rev=20261217d">
+  <link rel="stylesheet" href="/styles.css?rev=compact-sticky-nav">
+  <link rel="stylesheet" href="/homepage-cards.css">
+  <link rel="stylesheet" href="/services-cards.css?rev=shared-city-layout">
+  <link rel="stylesheet" href="/city-cards.css?rev=city-static-project-photo">
+  <link rel="stylesheet" href="/parcel-review.css?rev=walton-parcel-plan">
+  <link rel="stylesheet" href="/catalog-flips.css?rev=shared-city-layout">
   <script defer src="/locations.js"></script>
-  <script defer src="/app.js"></script>
+  <script defer src="/app.js?rev=compact-sticky-nav"></script>
   <script defer src="/copy-preserve.js"></script>
   <script defer src="/page-enhance.js"></script>
   <script defer src="/service-content.js"></script>
@@ -45,6 +50,9 @@
   <script defer src="/review-detail-pass.js?rev=20261217b"></script>
   <script defer src="/flip-copy-final.js?rev=20261217a"></script>
   <script defer src="/seo-final.js?rev=20261217b"></script>
+  <script defer src="/services-cards.js?rev=shared-city-layout"></script>
+  <script defer src="/catalog-flips.js?rev=shared-city-layout"></script>
+  <script defer src="/city-cards.js?rev=walton-parcel-plan"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://idealfencellc.com/#business","name":"Ideal Fence LLC","url":"https://idealfencellc.com/","telephone":"+1-765-434-6170","address":{"@type":"PostalAddress","streetAddress":"500 Reynolds Drive","addressLocality":"Kokomo","addressRegion":"IN","postalCode":"46902","addressCountry":"US"},"email":"sales@idealfencellc.com","sameAs":["https://maps.google.com/?cid=8844115001650385511"]},{"@type":"WebPage","@id":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/indiana-fence-company/walton-indiana-fence-company/#webpage","url":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/indiana-fence-company/walton-indiana-fence-company/","name":"Walton, Indiana Fence Services | Ideal Fence","description":"Explore fence services and material options for Walton, Indiana. Ideal Fence helps plan privacy, gates, installation and the yard you use.","about":{"@id":"https://idealfencellc.com/#business"}}]}</script>
 </head>
 <body>
@@ -61,6 +69,40 @@
     </div>
   </header>
   <main id="main"></main>
+  <template id="walton-site-plan">
+    <div class="parcel-site-plan" id="walton-parcel-plan">
+      <div class="parcel-plan-header" aria-hidden="true">
+        <span class="parcel-plan-dots"><i></i><i></i><i></i></span>
+        <strong>Parcel plan</strong>
+        <span class="parcel-plan-states"><span>Useful area</span><span>Routes</span><span>Documents</span></span>
+      </div>
+      <svg class="fk-svg" viewBox="0 0 600 400" role="img" aria-label="Plan of a Walton yard comparing a smaller enclosure with a longer line, working routes to the garden and storage with a double gate, and Walton-specific planning documents for the parcel"><defs><pattern id="walton-parcel-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern>
+      <pattern id="walton-parcel-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="rgba(96,165,250,0.35)" stroke-width="3"/></pattern></defs>
+      <rect width="600" height="400" fill="#0F1A2E"/><rect width="600" height="318" fill="url(#walton-parcel-grid)"/>
+      <rect x="0" y="318" width="600" height="82" fill="#1A2436"/><path d="M0 318H600" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+      <path d="M0 359H600" stroke="rgba(234,179,8,0.45)" stroke-width="2" stroke-dasharray="14 12"/>
+      <text x="520" y="390" class="fk-st">STREET</text>
+      <rect class="fk-lot" x="40" y="22" width="520" height="284" rx="6" fill="rgba(34,197,94,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-dasharray="5 6"/>
+      <rect x="260" y="122" width="80" height="28" rx="3" fill="rgba(234,179,8,0.14)" stroke="rgba(234,179,8,0.35)"/>
+      <rect x="230" y="150" width="140" height="104" rx="8" fill="#22314D" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+      <path d="M230 202H370M300 150V254" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+      <text x="300" y="206" class="fk-lb" text-anchor="middle">HOUSE</text>
+      <rect x="400" y="200" width="50" height="118" fill="rgba(255,255,255,0.07)"/>
+      <g fill="rgba(34,197,94,0.55)"><circle cx="110" cy="250" r="14"/><circle cx="140" cy="276" r="9"/><circle cx="500" cy="262" r="16"/></g><g class="fk-g g0"><path d="M230 150H60V40H540V150H370" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity="0.55"/>
+      <rect x="232" y="96" width="136" height="54" fill="rgba(234,179,8,0.12)"/>
+      <path class="fk-d" d="M232 150V96H368V150" pathLength="100" stroke="#EAB308" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#EAB308"><circle cx="232" cy="96" r="5"/><circle cx="368" cy="96" r="5"/></g><g fill="#FFFFFF"><circle cx="60" cy="40" r="4"/><circle cx="540" cy="40" r="4"/><circle cx="60" cy="150" r="4"/><circle cx="540" cy="150" r="4"/></g></g><g class="fk-g g1"><path class="fk-d" d="M230 150H60V40H540V150H470" pathLength="100" stroke="#60A5FA" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M410 150H370" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+      <rect x="90" y="60" width="90" height="44" rx="6" fill="rgba(34,197,94,0.25)" stroke="rgba(34,197,94,0.7)"/><g fill="rgba(34,197,94,0.75)"><circle cx="110" cy="80" r="5"/><circle cx="135" cy="84" r="5"/><circle cx="160" cy="78" r="5"/></g>
+      <rect x="470" y="56" width="50" height="40" rx="4" fill="#22314D" stroke="rgba(255,255,255,0.4)"/>
+      <path class="fk-leaf2" style="transform-origin:410px 150px" d="M410 150H440" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+      <path class="fk-leaf2 fk-leaf-r" style="transform-origin:470px 150px" d="M470 150H440" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+      <path class="fk-m2" d="M300 150V120H180M440 300V170M440 130V100H470" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/></g><g class="fk-g g2"><path d="M230 150H60V40H540V150H370" stroke="rgba(96,165,250,0.5)" stroke-width="4" fill="none"/>
+      <g transform="translate(92 62)"><rect x="8" y="-6" width="74" height="92" rx="8" fill="#93C5FD" opacity="0.5"/><rect width="74" height="92" rx="8" fill="#FFFFFF" opacity="0.94"/><path d="M14 22H60M14 36H60M14 50H46M14 64H54" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="80" r="13" fill="#EAB308"/><path d="M54 80l4 4 8-8" stroke="#111827" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <g transform="translate(436 62)" opacity="0.6"><rect width="74" height="92" rx="8" fill="#FFFFFF" opacity="0.6"/><path d="M14 22H60M14 36H60M14 50H46M14 64H54" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/></g>
+      <g transform="translate(300 112)"><circle r="16" fill="#EAB308" opacity="0.25"><animate attributeName="r" values="12;24;12" dur="2s" repeatCount="indefinite"/></circle><path d="M0 10s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17z" fill="#EAB308"/><circle cy="-7" r="3.5" fill="#111827"/></g></g><g class="fk-tag s0" style="--d:0.2s" transform="translate(214 62)"><rect width="171" height="28" rx="14" fill="#EAB308"/><text x="86" y="19" text-anchor="middle" class="fk-tt dk">Smaller enclosure</text></g><g class="fk-tag s0" style="--d:0.4s" transform="translate(240 4)"><rect width="121" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="60" y="19" text-anchor="middle" class="fk-tt">Longer line</text></g><g class="fk-tag s0" style="--d:0.6s" transform="translate(331 162)"><rect width="238" height="28" rx="14" fill="#1D4ED8"/><text x="119" y="19" text-anchor="middle" class="fk-tt">Footage &#183; corners &#183; gates</text></g><g class="fk-tag s1" style="--d:0.2s" transform="translate(95 110)"><rect width="80" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="40" y="19" text-anchor="middle" class="fk-tt">Garden</text></g><g class="fk-tag s1" style="--d:0.3s" transform="translate(451 104)"><rect width="88" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="44" y="19" text-anchor="middle" class="fk-tt">Storage</text></g><g class="fk-tag s1" style="--d:0.5s" transform="translate(380 200)"><rect width="121" height="28" rx="14" fill="#EAB308"/><text x="60" y="19" text-anchor="middle" class="fk-tt dk">Double gate</text></g><g class="fk-tag s1" style="--d:0.7s" transform="translate(186 4)"><rect width="229" height="28" rx="14" fill="#1D4ED8"/><text x="114" y="19" text-anchor="middle" class="fk-tt">Mowing and garden routes</text></g><g class="fk-tag s2" style="--d:0.2s" transform="translate(54 168)"><rect width="163" height="28" rx="14" fill="#EAB308"/><text x="82" y="19" text-anchor="middle" class="fk-tt dk">Walton resources</text></g><g class="fk-tag s2" style="--d:0.4s" transform="translate(375 168)"><rect width="196" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="98" y="19" text-anchor="middle" class="fk-tt">Countywide documents</text></g><g class="fk-tag s2" style="--d:0.6s" transform="translate(240 140)"><rect width="121" height="28" rx="14" fill="#1D4ED8"/><text x="60" y="19" text-anchor="middle" class="fk-tt">Your parcel</text></g></svg>
+    </div>
+  </template>
   <footer class="footer">
     <div class="wrap footer-grid">
       <div><a class="footer-logo" href="/">Ideal Fence<span>.</span></a><p>Ideal Fence LLC · Kokomo, Indiana</p><a class="text-link light" href="tel:+17654346170">(765) 434-6170</a></div>

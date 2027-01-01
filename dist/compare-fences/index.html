@@ -21,9 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?rev=20261217d">
+  <link rel="stylesheet" href="/styles.css?rev=compact-sticky-nav">
+  <link rel="stylesheet" href="/homepage-cards.css">
+  <link rel="stylesheet" href="/services-cards.css?rev=soft-divider-shadow">
+  <link rel="stylesheet" href="/compare-cards.css?rev=soft-divider-shadow">
+  <link rel="stylesheet" href="/service-area-map.css?rev=selectable-markers">
   <script defer src="/locations.js"></script>
-  <script defer src="/app.js"></script>
+  <script defer src="/app.js?rev=compact-sticky-nav"></script>
   <script defer src="/copy-preserve.js"></script>
   <script defer src="/page-enhance.js"></script>
   <script defer src="/service-content.js"></script>
@@ -45,6 +49,9 @@
   <script defer src="/review-detail-pass.js?rev=20261217b"></script>
   <script defer src="/flip-copy-final.js?rev=20261217a"></script>
   <script defer src="/seo-final.js?rev=20261217b"></script>
+  <script defer src="/services-cards.js?rev=shared-pickets"></script>
+  <script defer src="/compare-cards.js?rev=joined-hero"></script>
+  <script defer src="/service-area-map.js?rev=selectable-markers"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://idealfencellc.com/#business","name":"Ideal Fence LLC","url":"https://idealfencellc.com/","telephone":"+1-765-434-6170","address":{"@type":"PostalAddress","streetAddress":"500 Reynolds Drive","addressLocality":"Kokomo","addressRegion":"IN","postalCode":"46902","addressCountry":"US"},"email":"sales@idealfencellc.com","sameAs":["https://maps.google.com/?cid=8844115001650385511"]},{"@type":"WebPage","@id":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/compare-fences/#webpage","url":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/compare-fences/","name":"Compare Vinyl, Wood, Aluminum and Chain-Link Fences | Ideal Fence","description":"Compare fence materials for privacy, pets, open views, care, gates and the whole project scope before requesting a quote.","about":{"@id":"https://idealfencellc.com/#business"}}]}</script>
 </head>
 <body>
@@ -61,6 +68,125 @@
     </div>
   </header>
   <main id="main"></main>
+  <template id="compare-sections-template">
+<section id="start-with-the-yard" class="cf-section services-hero-divider" aria-labelledby="start-with-the-yard-title">
+<div class="cf-wrap">
+<div class="cf-head">
+<div><span class="cards-section-label">Start with the yard</span><h2 id="start-with-the-yard-title">A useful comparison starts <span class="compare-blue">with your yard.</span></h2></div>
+<p class="cf-lead">These are starting points. A style within one material can change the view, care and finished look.</p>
+</div>
+<div class="cf-yard">
+<div class="cf-y is-on" tabindex="0">
+<span class="cf-yi"><img src="/assets/vinyl-steel-post-cutaway.webp" loading="lazy" decoding="async" alt="Vinyl fence cutaway illustration"><span class="cf-yn" aria-hidden="true">01</span></span>
+<div class="cf-yb"><strong>More privacy.</strong><p>Compare solid vinyl panels with wood board layouts. Height and grade shape the sightline.</p></div>
+</div>
+<div class="cf-y" tabindex="0">
+<span class="cf-yi"><img src="/assets/cedar-steel-post-cutaway.webp" loading="lazy" decoding="async" alt="Cedar fence cutaway showing boards, rails, and steel posts above and below ground"><span class="cf-yn" aria-hidden="true">02</span></span>
+<div class="cf-yb"><strong>Natural character.</strong><p>Wood offers grain and finish choices, with ongoing care to plan.</p></div>
+</div>
+<div class="cf-y" tabindex="0">
+<span class="cf-yi"><img src="/assets/aluminum-ibeam-post-cutaway.webp" loading="lazy" decoding="async" alt="Aluminum fence cutaway showing a picket panel and I-beam posts above and below ground"><span class="cf-yn" aria-hidden="true">03</span></span>
+<div class="cf-yb"><strong>An ornamental edge.</strong><p>Aluminum frames the yard while keeping views through its pickets.</p></div>
+</div>
+<div class="cf-y" tabindex="0">
+<span class="cf-yi"><img src="/assets/chain-link-steel-post-cutaway.webp?rev=black-finish" loading="lazy" decoding="async" alt="Black chain-link fence cutaway showing the mesh, steel posts, and ground line"><span class="cf-yn" aria-hidden="true">04</span></span>
+<div class="cf-yb"><strong>A practical boundary.</strong><p>Chain-link outlines space with choices in mesh, finish and gates.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="everyday-experience" class="cf-section" aria-labelledby="everyday-experience-title">
+<div class="cf-wrap">
+<div class="cf-head">
+<div><span class="cards-section-label">Everyday experience</span><h2 id="everyday-experience-title">Compare the <span class="compare-blue">everyday experience.</span></h2></div>
+<p class="cf-lead">Compare vinyl, wood, aluminum and chain-link by privacy, upkeep, appearance and tradeoffs.</p>
+</div>
+<div class="cf-scroll" role="region" aria-labelledby="everyday-experience-title" tabindex="0"><div class="cf-tbl" role="table" aria-label="Everyday comparison of vinyl, wood, aluminum and chain-link fences">
+<div class="cf-r cf-h" role="row"><span class="cf-c0" role="columnheader">Consider</span><span role="columnheader" data-c="0" class="cf-mh is-on"><button type="button" class="cf-material">
+<svg viewBox="0 0 160 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="10" y="14" width="140" height="38" fill="#FFFFFF" stroke="#CBD5E1"/><path d="M24 16 V50" stroke="#E2E8F0"/><path d="M38 16 V50" stroke="#E2E8F0"/><path d="M52 16 V50" stroke="#E2E8F0"/><path d="M66 16 V50" stroke="#E2E8F0"/><path d="M80 16 V50" stroke="#E2E8F0"/><path d="M94 16 V50" stroke="#E2E8F0"/><path d="M108 16 V50" stroke="#E2E8F0"/><path d="M122 16 V50" stroke="#E2E8F0"/><path d="M136 16 V50" stroke="#E2E8F0"/><rect x="5" y="8" width="10" height="46" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="145" y="8" width="10" height="46" fill="#FFFFFF" stroke="#CBD5E1"/><path d="M0 55 H160" stroke="#65A30D" stroke-width="3"/></svg>
+<b><i aria-hidden="true"></i>Vinyl</b></button></span>
+<span role="columnheader" data-c="1" class="cf-mh"><button type="button" class="cf-material">
+<svg viewBox="0 0 160 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="10" y="15" width="11" height="38" fill="#B87A43"/><rect x="22" y="12" width="11" height="41" fill="#C8894F"/><rect x="34" y="15" width="11" height="38" fill="#B87A43"/><rect x="46" y="12" width="11" height="41" fill="#C8894F"/><rect x="58" y="15" width="11" height="38" fill="#B87A43"/><rect x="70" y="12" width="11" height="41" fill="#C8894F"/><rect x="82" y="15" width="11" height="38" fill="#B87A43"/><rect x="94" y="12" width="11" height="41" fill="#C8894F"/><rect x="106" y="15" width="11" height="38" fill="#B87A43"/><rect x="118" y="12" width="11" height="41" fill="#C8894F"/><rect x="130" y="15" width="11" height="38" fill="#B87A43"/><rect x="142" y="12" width="11" height="41" fill="#C8894F"/><rect x="10" y="22" width="140" height="3" fill="#8A5A2E"/><rect x="10" y="42" width="140" height="3" fill="#8A5A2E"/><path d="M0 55 H160" stroke="#65A30D" stroke-width="3"/></svg>
+<b><i aria-hidden="true"></i>Wood</b></button></span>
+<span role="columnheader" data-c="2" class="cf-mh"><button type="button" class="cf-material">
+<svg viewBox="0 0 160 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="18" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M17 16 L19.5 10 L22 16Z" fill="#E5E7EB"/><rect x="28" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M27 16 L29.5 10 L32 16Z" fill="#E5E7EB"/><rect x="38" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M37 16 L39.5 10 L42 16Z" fill="#E5E7EB"/><rect x="48" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M47 16 L49.5 10 L52 16Z" fill="#E5E7EB"/><rect x="58" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M57 16 L59.5 10 L62 16Z" fill="#E5E7EB"/><rect x="68" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M67 16 L69.5 10 L72 16Z" fill="#E5E7EB"/><rect x="78" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M77 16 L79.5 10 L82 16Z" fill="#E5E7EB"/><rect x="88" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M87 16 L89.5 10 L92 16Z" fill="#E5E7EB"/><rect x="98" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M97 16 L99.5 10 L102 16Z" fill="#E5E7EB"/><rect x="108" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M107 16 L109.5 10 L112 16Z" fill="#E5E7EB"/><rect x="118" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M117 16 L119.5 10 L122 16Z" fill="#E5E7EB"/><rect x="128" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M127 16 L129.5 10 L132 16Z" fill="#E5E7EB"/><rect x="138" y="16" width="3" height="37" fill="#E5E7EB"/><path d="M137 16 L139.5 10 L142 16Z" fill="#E5E7EB"/><rect x="10" y="20" width="140" height="3" fill="#E5E7EB"/><rect x="10" y="44" width="140" height="3" fill="#E5E7EB"/><rect x="6" y="8" width="8" height="46" fill="#9CA3AF"/><rect x="146" y="8" width="8" height="46" fill="#9CA3AF"/><path d="M0 55 H160" stroke="#65A30D" stroke-width="3"/></svg>
+<b><i aria-hidden="true"></i>Aluminum</b></button></span>
+<span role="columnheader" data-c="3" class="cf-mh"><button type="button" class="cf-material">
+<svg viewBox="0 0 160 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><clipPath id="cfMesh"><rect x="10" y="14" width="140" height="40"/></clipPath><g clip-path="url(#cfMesh)"><path d="M-30 14 L10 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M-22 14 L18 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M-14 14 L26 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M-6 14 L34 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M2 14 L42 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M10 14 L50 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M18 14 L58 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M26 14 L66 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M34 14 L74 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M42 14 L82 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M50 14 L90 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M58 14 L98 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M66 14 L106 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M74 14 L114 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M82 14 L122 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M90 14 L130 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M98 14 L138 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M106 14 L146 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M114 14 L154 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M122 14 L162 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M130 14 L170 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M138 14 L178 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M146 14 L186 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M10 14 L-30 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M18 14 L-22 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M26 14 L-14 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M34 14 L-6 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M42 14 L2 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M50 14 L10 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M58 14 L18 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M66 14 L26 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M74 14 L34 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M82 14 L42 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M90 14 L50 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M98 14 L58 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M106 14 L66 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M114 14 L74 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M122 14 L82 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M130 14 L90 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M138 14 L98 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M146 14 L106 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M154 14 L114 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M162 14 L122 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M170 14 L130 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M178 14 L138 54" stroke="#9CA3AF" stroke-width=".9"/><path d="M186 14 L146 54" stroke="#9CA3AF" stroke-width=".9"/></g><rect x="10" y="11" width="140" height="4" rx="2" fill="#9CA3AF"/><rect x="6" y="8" width="8" height="46" rx="2" fill="#9CA3AF"/><rect x="146" y="8" width="8" height="46" rx="2" fill="#9CA3AF"/><path d="M0 55 H160" stroke="#65A30D" stroke-width="3"/></svg>
+<b><i aria-hidden="true"></i>Chain-link</b></button></span></div>
+<div class="cf-r" role="row"><span class="cf-c0" role="rowheader"><span class="cf-ri" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Privacy</span>
+<span role="cell" data-c="0" class="is-on">Privacy or picket styles</span>
+<span role="cell" data-c="1">Full or partial privacy</span>
+<span role="cell" data-c="2">Open views</span>
+<span role="cell" data-c="3">Open views</span></div>
+<div class="cf-r" role="row"><span class="cf-c0" role="rowheader"><span class="cf-ri" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 0-5-5L13 2z"/><path d="M3 21l6-6"/></svg></span>Upkeep</span>
+<span role="cell" data-c="0" class="is-on">Occasional cleaning</span>
+<span role="cell" data-c="1">Regular care &amp; finish review</span>
+<span role="cell" data-c="2">Cleaning &amp; hardware checks</span>
+<span role="cell" data-c="3">Mesh, coating &amp; hardware checks</span></div>
+<div class="cf-r" role="row"><span class="cf-c0" role="rowheader"><span class="cf-ri" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>Appearance</span>
+<span role="cell" data-c="0" class="is-on">Clean &amp; consistent</span>
+<span role="cell" data-c="1">Warm &amp; natural</span>
+<span role="cell" data-c="2">Classic &amp; open</span>
+<span role="cell" data-c="3">Practical &amp; open</span></div>
+<div class="cf-r" role="row"><span class="cf-c0" role="rowheader"><span class="cf-ri" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg></span>Tradeoff</span>
+<span role="cell" data-c="0" class="is-on">Solid panels screen the view; picket styles keep it open.</span>
+<span role="cell" data-c="1">Wood changes as it weathers. Plan for ongoing care.</span>
+<span role="cell" data-c="2">Open pickets do not screen neighbors.</span>
+<span role="cell" data-c="3">Standard chain-link does not provide visual privacy.</span></div>
+</div></div>
+<p class="cf-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Exact species and product specifications are confirmed with Ideal. Project cost is confirmed after a property and scope review.</span></p>
+</div>
+</section>
+
+<section id="whole-installation" class="cf-section" aria-labelledby="whole-installation-title">
+<div class="cf-plan-panel">
+<div class="cf-wrap">
+<div class="cf-plan">
+<div class="cf-plan-copy">
+<span class="cards-section-label">The installation</span><h2 id="whole-installation-title">Compare the whole <span class="compare-blue">fence installation.</span></h2>
+<p class="cf-lead">A material sample tells you about appearance. Your proposal should also describe the fence line, height, post system, gates and work needed to prepare the site. Those details explain why two fence installation estimates can differ even when the material names match.</p>
+<div class="cf-items">
+<button type="button" class="cf-it is-on" aria-controls="compare-installation-preview" aria-pressed="true"><span class="cf-in" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-1 4-6 8-6s5 4 10 3"/><circle cx="3" cy="17" r="1.5"/><circle cx="21" cy="14" r="1.5"/></svg></span><span><strong>Draw the route.</strong><span class="cf-id">Mark the areas to enclose, slopes and existing fence.</span></span></button>
+<button type="button" class="cf-it" aria-controls="compare-installation-preview" aria-pressed="false"><span class="cf-in" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M12 5v15M9 12h1M14 12h1"/></svg></span><span><strong>Place the gates.</strong><span class="cf-id">Think about people, mowing equipment and vehicles.</span></span></button>
+<button type="button" class="cf-it" aria-controls="compare-installation-preview" aria-pressed="false"><span class="cf-in" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><strong>Review the writing.</strong><span class="cf-id">Compare included work, finish and applicable warranty terms.</span></span></button>
+</div>
+</div>
+<div id="compare-installation-preview" class="cf-shot" data-k="0">
+<img src="/assets/replacement-new.jpg" loading="lazy" decoding="async" alt="New cedar privacy fence around a backyard at dusk">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<mask id="cf-route-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+<path class="cf-draw-mask cf-route-reveal" pathLength="1" d="M13.2 56.4 L58.6 71.7 L94.3 63.8"/>
+</mask>
+<mask id="cf-gate-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+<path class="cf-draw-mask cf-swing-reveal" pathLength="1" d="M41.5 65.9 Q40.5 74.5 33.5 73"/>
+<path class="cf-draw-mask cf-swing-reveal" pathLength="1" d="M76 67.8 Q77.5 76.5 83 75"/>
+</mask>
+</defs>
+<g class="cf-lay cf-l0">
+<path class="cf-route-d" d="M13.2 56.4 L58.6 71.7 L94.3 63.8"/>
+<path class="cf-route" mask="url(#cf-route-reveal)" d="M27 61.05 L43 66.44 M53 69.81 L58.6 71.7 L71 68.96 M85.5 65.75 L94.3 63.8"/>
+</g>
+<g class="cf-lay cf-l1">
+<path class="cf-gate" d="M33.5 63.2 L41.5 65.9 L41.5 52.6 L33.5 52.3 Z M76 67.8 L83 66.3 L83 51.7 L76 52.2 Z"/>
+<path class="cf-swing" mask="url(#cf-gate-reveal)" d="M41.5 65.9 Q40.5 74.5 33.5 73 M76 67.8 Q77.5 76.5 83 75"/>
+</g>
+</svg>
+<span aria-hidden="true" class="cf-pin cf-p0" style="left: 13.2%; top: 56.4%; --d: .2s"><b>Start</b><i></i></span>
+<span aria-hidden="true" class="cf-pin cf-p0" style="left: 58.6%; top: 71.7%; --d: 1.1s"><b>Corner</b><i></i></span>
+<span aria-hidden="true" class="cf-pin cf-p0" style="left: 94.3%; top: 63.8%; --d: 1.9s"><b>End</b><i></i></span>
+<span aria-hidden="true" class="cf-pin cf-p1" style="left: 37.5%; top: 52.45%; --d: .3s"><b>Gate</b><i></i></span>
+<span aria-hidden="true" class="cf-pin cf-p1" style="left: 79.5%; top: 51.95%; --d: .7s"><b>Gate</b><i></i></span>
+<div class="cf-doc" aria-hidden="true"><strong>Written proposal</strong><span style="--i: 0"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Fence line</span><span style="--i: 1"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Height</span><span style="--i: 2"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Post system</span><span style="--i: 3"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Gates</span><span style="--i: 4"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Site preparation</span></div>
+<span class="cf-tag" aria-hidden="true"><em>0<b class="cf-tn">1</b></em><span class="cf-tt">Draw the route.</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+  </template>
   <footer class="footer">
     <div class="wrap footer-grid">
       <div><a class="footer-logo" href="/">Ideal Fence<span>.</span></a><p>Ideal Fence LLC · Kokomo, Indiana</p><a class="text-link light" href="tel:+17654346170">(765) 434-6170</a></div>

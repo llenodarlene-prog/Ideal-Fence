@@ -21,9 +21,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?rev=20261217d">
+  <link rel="stylesheet" href="/styles.css?rev=compact-sticky-nav">
+  <link rel="stylesheet" href="/homepage-cards.css">
+  <link rel="stylesheet" href="/services-cards.css?rev=our-work">
+  <link rel="stylesheet" href="/work-cards.css?rev=gallery-flips">
+  <link rel="stylesheet" href="/service-area-map.css?rev=selectable-markers">
   <script defer src="/locations.js"></script>
-  <script defer src="/app.js"></script>
+  <script defer src="/app.js?rev=compact-sticky-nav"></script>
   <script defer src="/copy-preserve.js"></script>
   <script defer src="/page-enhance.js"></script>
   <script defer src="/service-content.js"></script>
@@ -45,6 +49,9 @@
   <script defer src="/review-detail-pass.js?rev=20261217b"></script>
   <script defer src="/flip-copy-final.js?rev=20261217a"></script>
   <script defer src="/seo-final.js?rev=20261217b"></script>
+  <script defer src="/services-cards.js?rev=our-work"></script>
+  <script defer src="/work-cards.js?rev=gallery-flips"></script>
+  <script defer src="/service-area-map.js?rev=selectable-markers"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://idealfencellc.com/#business","name":"Ideal Fence LLC","url":"https://idealfencellc.com/","telephone":"+1-765-434-6170","address":{"@type":"PostalAddress","streetAddress":"500 Reynolds Drive","addressLocality":"Kokomo","addressRegion":"IN","postalCode":"46902","addressCountry":"US"},"email":"sales@idealfencellc.com","sameAs":["https://maps.google.com/?cid=8844115001650385511"]},{"@type":"WebPage","@id":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/resources/photo-gallery/#webpage","url":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/resources/photo-gallery/","name":"Ideal Fence Project Gallery | Kokomo, IN","description":"Explore Ideal Fence project images and the details behind fence materials, gate planning and finished yards in North Central Indiana.","about":{"@id":"https://idealfencellc.com/#business"}}]}</script>
 </head>
 <body>
@@ -61,6 +68,59 @@
     </div>
   </header>
   <main id="main"></main>
+  <template id="work-sections-template">
+<section id="read-the-photo" class="ow-section" aria-labelledby="read-the-photo-title">
+<div class="ow-panel">
+<div class="ow-wrap">
+<div class="ow-read" data-owspots>
+<div class="ow-copy">
+<span class="cards-section-label">Read the photo</span>
+<h2 id="read-the-photo-title">The best project photos explain more <span class="work-blue">than the finished view.</span></h2>
+<p>Look at grade changes, openings and how the fence meets the rest of the yard. Ask which construction details are right for your own property.</p>
+<div class="ow-chips"><button type="button" class="ow-chip is-on" data-k="0" aria-controls="ow-spot-0" aria-pressed="true"><i aria-hidden="true"></i>Grade changes</button><button type="button" class="ow-chip" data-k="1" aria-controls="ow-spot-1" aria-pressed="false"><i aria-hidden="true"></i>Where it meets the yard</button><button type="button" class="ow-chip" data-k="2" aria-controls="ow-spot-2" aria-pressed="false"><i aria-hidden="true"></i>Construction details</button></div>
+<a class="ow-link cards-arrow" href="/company/about-us/">See How Ideal Approaches the Work</a>
+</div>
+<div class="ow-shot"><img src="/assets/gallery_vinyl.jpg" loading="lazy" decoding="async" alt="Tan vinyl privacy fence behind a planting bed">
+<button type="button" class="ow-dot is-on" data-k="0" aria-controls="ow-spot-0" aria-pressed="true" style="left: 14%; top: 66%" aria-label="Grade changes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="ow-dot" data-k="1" aria-controls="ow-spot-1" aria-pressed="false" style="left: 52%; top: 82%" aria-label="Where it meets the yard"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="ow-dot" data-k="2" aria-controls="ow-spot-2" aria-pressed="false" style="left: 82%; top: 36%" aria-label="Construction details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="ow-pop is-on" id="ow-spot-0" data-k="0" aria-hidden="false" style="left: 18%; top: 34%"><b>Grade changes</b><span>Look at how the line steps or follows the ground along the run.</span></div>
+<div class="ow-pop" id="ow-spot-1" data-k="1" aria-hidden="true" style="left: 26%; top: 46%"><b>Where it meets the yard</b><span>Look at how the fence meets planting beds and the rest of the yard.</span></div>
+<div class="ow-pop" id="ow-spot-2" data-k="2" aria-hidden="true" style="right: 20%; top: 8%"><b>Construction details</b><span>Ask which posts, rails and panel details are right for your own property.</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="your-yard" class="ow-section" aria-labelledby="your-yard-title">
+<div class="ow-panel">
+<div class="ow-detail ow-wrap">
+<div class="ow-kc"><span class="ow-frame" aria-hidden="true"></span>
+<div id="ow-yard-preview" class="ow-shot ow-dst" data-k="0"><img src="/assets/foundation.jpg" loading="lazy" decoding="async" alt="Steel fence posts set along a gravel drive">
+<span class="ow-step" aria-hidden="true"><em>0<b class="ow-stn">1</b></em><span class="ow-stt">Share a picture.</span></span>
+<span class="ow-yard-progress" aria-hidden="true"></span>
+<span class="ow-flash" aria-hidden="true"></span><span class="ow-vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="ow-snap" aria-hidden="true"><em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></em>Your photo</span>
+<svg class="ow-ksvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ow-kl-d" d="M31.9 82 L37.9 76 L43.4 71.5 L46.6 67.5 L49.3 65.4 L52.6 63.5 L55.8 62"/><path class="ow-kl" pathLength="1" d="M31.9 82 L37.9 76 L43.4 71.5 L46.6 67.5 L49.3 65.4 L52.6 63.5 L55.8 62"/><path class="ow-cl" pathLength="1" d="M89.7 83 L89.7 66"/><circle class="ow-pd" cx="31.9" cy="82" r="1" style="--i: 0"/><circle class="ow-pd" cx="37.9" cy="76" r="1" style="--i: 1"/><circle class="ow-pd" cx="43.4" cy="71.5" r="1" style="--i: 2"/><circle class="ow-pd" cx="46.6" cy="67.5" r="1" style="--i: 3"/><circle class="ow-pd" cx="49.3" cy="65.4" r="1" style="--i: 4"/><circle class="ow-pd" cx="52.6" cy="63.5" r="1" style="--i: 5"/><circle class="ow-pd" cx="55.8" cy="62" r="1" style="--i: 6"/></svg>
+<span class="ow-kt ow-k1" aria-hidden="true" style="left: 42%; top: 64%"><b><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Keep</span></b><i></i></span>
+<span class="ow-kt ow-k2" aria-hidden="true" data-s="1" style="left: 89.7%; top: 63%"><b><span></span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Change</span></b><i></i></span>
+<div class="ow-prop" aria-hidden="true"><strong><em><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></em>Proposed details</strong><span style="--i: 0"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Layout</span><span style="--i: 1"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Gate plan</span><span style="--i: 2"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i>Material choice</span></div>
+</div>
+</div>
+<div class="ow-copy">
+<span class="cards-section-label">Your yard</span>
+<h2 id="your-yard-title">Which detail would you want <span class="services-gold">in your yard?</span></h2>
+<p>A photo helps start the conversation. Your own fence still needs a property-specific layout, gate plan and material choice.</p>
+<p>Share a picture that catches your eye. Tell Ideal Fence what you would keep or change, then review the proposed details in writing.</p>
+<div class="ow-dsl"><button type="button" class="ow-ds is-on" data-k="0" aria-controls="ow-yard-preview" aria-pressed="true"><span class="ow-dn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="ow-dl"><b aria-hidden="true">01</b>Share a picture.</span></button>
+<button type="button" class="ow-ds" data-k="1" aria-controls="ow-yard-preview" aria-pressed="false"><span class="ow-dn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><span class="ow-dl"><b aria-hidden="true">02</b>Keep or change.</span></button>
+<button type="button" class="ow-ds" data-k="2" aria-controls="ow-yard-preview" aria-pressed="false"><span class="ow-dn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="ow-dl"><b aria-hidden="true">03</b>Review it in writing.</span></button></div>
+<a class="ow-link cards-arrow" href="/compare-fences/">Compare the Materials</a>
+</div>
+</div>
+</div>
+</section>
+  </template>
   <footer class="footer">
     <div class="wrap footer-grid">
       <div><a class="footer-logo" href="/">Ideal Fence<span>.</span></a><p>Ideal Fence LLC · Kokomo, Indiana</p><a class="text-link light" href="tel:+17654346170">(765) 434-6170</a></div>

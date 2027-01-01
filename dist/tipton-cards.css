@@ -1,0 +1,4 @@
+.tipton-card-theme .ko-marker[data-point="0"] { top: 45%; left: 53%; }
+.tipton-card-theme .ko-marker[data-point="1"] { top: 60%; left: 24%; }
+.tipton-card-theme .ko-marker[data-point="2"] { top: 43%; left: 76%; }
+.tipton-card-theme .ko-marker[data-point="2"] span { right: calc(100% + .65rem); left: auto; }

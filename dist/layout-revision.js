@@ -92,6 +92,10 @@
         visual.innerHTML=`<div class="spec-image"><img src="${src}" alt="${alt}" loading="lazy"><div class="spec-points">${points.map(([h],i)=>`<button type="button" class="spec-point" data-spec="${i}" aria-expanded="false">${h}<span aria-hidden="true">+</span></button>`).join('')}</div><div class="spec-popover" role="status" hidden><button type="button" class="spec-close" aria-label="Close fence detail">×</button><h3></h3><p></p></div></div><p class="spec-caption">Explore the parts of the installation, then confirm the exact work in your quote.</p>`;
         main.querySelector('.service-six .six-layout')?.replaceWith(visual);
         const pop=visual.querySelector('.spec-popover');
+        if(['/fences/privacy-fence/','/fences/vinyl-fence/','/fences/wood-fence/','/fences/aluminum-fence/','/fences/chain-link-fence/'].includes(path)) visual.querySelectorAll('.spec-point').forEach((button,index)=>{
+          button.dataset.title=points[index][0];
+          button.dataset.description=points[index][1];
+        });
         visual.querySelectorAll('.spec-point').forEach(button=>button.addEventListener('click',()=>{
           const index=Number(button.dataset.spec),open=button.getAttribute('aria-expanded')==='true';
           visual.querySelectorAll('.spec-point').forEach(b=>b.setAttribute('aria-expanded','false'));
@@ -104,7 +108,9 @@
         main.querySelector('.service-six .six-intro')?.insertAdjacentHTML('beforeend','<a class="button button-blue" href="/contact/">Request a Free Fence Quote</a>');
       }
     }
-    main.querySelector('.fence-detail-list')?.remove();
+    const fenceDetails = main.querySelector('.fence-detail-list');
+    if (fenceDetails && ['/fences/privacy-fence/','/fences/vinyl-fence/','/fences/wood-fence/','/fences/aluminum-fence/','/fences/chain-link-fence/'].includes(path)) fenceDetails.hidden = true;
+    else fenceDetails?.remove();
     // Repeated privacy planning and service-area content belong in one chapter.
     const where=[...main.querySelectorAll('section')].find(s=>/where we work/i.test(s.querySelector('h2')?.textContent||''));
     main.querySelector('.service-area-links')?.remove();

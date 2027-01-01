@@ -21,9 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?rev=20261217d">
+  <link rel="stylesheet" href="/styles.css?rev=compact-sticky-nav">
+  <link rel="stylesheet" href="/homepage-cards.css">
+  <link rel="stylesheet" href="/services-cards.css?rev=shared-city-layout">
+  <link rel="stylesheet" href="/catalog-flips.css?rev=shared-city-layout">
+  <link rel="stylesheet" href="/city-cards.css?rev=city-static-project-photo">
+  <link rel="stylesheet" href="/parcel-review.css?rev=shared-city-layout">
   <script defer src="/locations.js"></script>
-  <script defer src="/app.js"></script>
+  <script defer src="/app.js?rev=compact-sticky-nav"></script>
   <script defer src="/copy-preserve.js"></script>
   <script defer src="/page-enhance.js"></script>
   <script defer src="/service-content.js"></script>
@@ -45,6 +50,9 @@
   <script defer src="/review-detail-pass.js?rev=20261217b"></script>
   <script defer src="/flip-copy-final.js?rev=20261217a"></script>
   <script defer src="/seo-final.js?rev=20261217b"></script>
+  <script defer src="/services-cards.js?rev=shared-city-layout"></script>
+  <script defer src="/catalog-flips.js?rev=shared-city-layout"></script>
+  <script defer src="/city-cards.js?rev=city-static-project-photo"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://idealfencellc.com/#business","name":"Ideal Fence LLC","url":"https://idealfencellc.com/","telephone":"+1-765-434-6170","address":{"@type":"PostalAddress","streetAddress":"500 Reynolds Drive","addressLocality":"Kokomo","addressRegion":"IN","postalCode":"46902","addressCountry":"US"},"email":"sales@idealfencellc.com","sameAs":["https://maps.google.com/?cid=8844115001650385511"]},{"@type":"WebPage","@id":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/indiana-fence-company/marion-indiana-fence-company/#webpage","url":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/indiana-fence-company/marion-indiana-fence-company/","name":"Marion, Indiana Fence Services | Ideal Fence","description":"Explore fence services and material options for Marion, Indiana. Ideal Fence helps plan privacy, gates, installation and the yard you use.","about":{"@id":"https://idealfencellc.com/#business"}}]}</script>
 </head>
 <body>
@@ -61,6 +69,39 @@
     </div>
   </header>
   <main id="main"></main>
+  <template id="marion-site-plan">
+    <div class="parcel-site-plan" id="marion-parcel-plan">
+      <div class="parcel-plan-header" aria-hidden="true">
+        <span class="parcel-plan-dots"><i></i><i></i><i></i></span>
+        <strong>Parcel plan</strong>
+        <span class="parcel-plan-states"><span>Enclosure</span><span>Waterway</span><span>Pool barrier</span></span>
+      </div>
+      <svg class="fk-svg" viewBox="0 0 600 400" role="img" aria-label="Plan of a Marion yard comparing a sitting area with a full-yard boundary, a nearby waterway, and a complete pool barrier with its gate"><defs><pattern id="marion-parcel-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern>
+      <pattern id="marion-waterway-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="rgba(96,165,250,0.35)" stroke-width="3"/></pattern></defs>
+      <rect width="600" height="400" fill="#0F1A2E"/><rect width="600" height="318" fill="url(#marion-parcel-grid)"/>
+      <rect x="0" y="318" width="600" height="82" fill="#1A2436"/><path d="M0 318H600" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+      <path d="M0 359H600" stroke="rgba(234,179,8,0.45)" stroke-width="2" stroke-dasharray="14 12"/>
+      <text x="520" y="390" class="fk-st">STREET</text>
+      <rect class="fk-lot" x="40" y="22" width="520" height="284" rx="6" fill="rgba(34,197,94,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-dasharray="5 6"/>
+      <rect x="260" y="122" width="80" height="28" rx="3" fill="rgba(234,179,8,0.14)" stroke="rgba(234,179,8,0.35)"/>
+      <rect x="230" y="150" width="140" height="104" rx="8" fill="#22314D" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+      <path d="M230 202H370M300 150V254" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+      <text x="300" y="206" class="fk-lb" text-anchor="middle">HOUSE</text>
+      <rect x="400" y="200" width="50" height="118" fill="rgba(255,255,255,0.07)"/>
+      <g fill="rgba(34,197,94,0.55)"><circle cx="110" cy="250" r="14"/><circle cx="140" cy="276" r="9"/><circle cx="500" cy="262" r="16"/></g><g class="fk-g g0"><path class="fk-d" d="M230 150H60V40H540V150H370" pathLength="100" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+      <path class="fk-d fk-d2" d="M262 150V100H338V150" pathLength="100" stroke="#EAB308" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#EAB308"><circle cx="262" cy="150" r="4"/><circle cx="262" cy="100" r="4"/><circle cx="338" cy="100" r="4"/><circle cx="338" cy="150" r="4"/></g></g><g class="fk-g g1"><rect x="40" y="22" width="520" height="52" fill="url(#marion-waterway-hatch)"/>
+      <path d="M0 14C80 2 150 28 240 16S420 4 600 18" stroke="#3B82C4" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path class="fk-m" d="M0 14C80 2 150 28 240 16S420 4 600 18" stroke="#93C5FD" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
+      <path d="M40 74H560" stroke="rgba(96,165,250,0.7)" stroke-width="1.6" stroke-dasharray="6 6"/>
+      <rect class="fk-m" x="40" y="22" width="520" height="284" rx="6" fill="none" stroke="#EAB308" stroke-width="2.2" stroke-dasharray="8 7"/></g><g class="fk-g g2"><rect x="420" y="56" width="96" height="52" rx="10" fill="#3B82C4" stroke="#93C5FD" stroke-width="2"/>
+      <path d="M432 74c8-5 16 5 24 0s16 5 24 0 16 5 24 0" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none"/>
+      <path class="fk-d" d="M390 150V96M390 60V36H544V150H370" pathLength="100" stroke="#EAB308" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M390 96A36 36 0 0 0 354 60" fill="none" stroke="#EAB308" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path class="fk-leaf2 fk-leaf-r" style="transform-origin:390px 96px" d="M390 96V60" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#EAB308"><circle cx="390" cy="96" r="4"/><circle cx="390" cy="60" r="4"/><circle cx="390" cy="36" r="4"/><circle cx="544" cy="36" r="4"/><circle cx="544" cy="150" r="4"/></g></g><g class="fk-tag s0" style="--d:0.5s" transform="translate(246 84)"><rect width="109" height="24" rx="12" fill="#EAB308"/><text x="54" y="16" text-anchor="middle" class="fk-tt dk">Sitting area</text></g><g class="fk-tag s0" style="--d:0.2s" transform="translate(225 26)"><rect width="150" height="24" rx="12" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="75" y="16" text-anchor="middle" class="fk-tt">Full-yard boundary</text></g><g class="fk-tag s1" style="--d:0.2s" transform="translate(355 46)"><rect width="130" height="24" rx="12" fill="rgba(17,24,39,0.88)" stroke="rgba(96,165,250,0.8)"/><text x="65" y="16" text-anchor="middle" class="fk-tt">Waterway nearby</text></g><g class="fk-tag s1" style="--d:0.5s" transform="translate(58 120)"><rect width="185" height="24" rx="12" fill="#EAB308"/><text x="92" y="16" text-anchor="middle" class="fk-tt dk">Check the actual parcel</text></g><g class="fk-tag s2" style="--d:0.2s" transform="translate(402 118)"><rect width="136" height="24" rx="12" fill="#EAB308"/><text x="68" y="16" text-anchor="middle" class="fk-tt dk">Complete barrier</text></g><g class="fk-tag s2" style="--d:0.5s" transform="translate(246 66)"><rect width="109" height="24" rx="12" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="54" y="16" text-anchor="middle" class="fk-tt">Gate &amp; latch</text></g></svg>
+    </div>
+  </template>
   <footer class="footer">
     <div class="wrap footer-grid">
       <div><a class="footer-logo" href="/">Ideal Fence<span>.</span></a><p>Ideal Fence LLC · Kokomo, Indiana</p><a class="text-link light" href="tel:+17654346170">(765) 434-6170</a></div>

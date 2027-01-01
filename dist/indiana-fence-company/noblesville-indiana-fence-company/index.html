@@ -21,9 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?rev=20261217d">
+  <link rel="stylesheet" href="/styles.css?rev=compact-sticky-nav">
+  <link rel="stylesheet" href="/homepage-cards.css">
+  <link rel="stylesheet" href="/services-cards.css?rev=shared-city-layout">
+  <link rel="stylesheet" href="/city-cards.css?rev=city-static-project-photo">
+  <link rel="stylesheet" href="/parcel-review.css?rev=noblesville-parcel-plan">
+  <link rel="stylesheet" href="/catalog-flips.css?rev=shared-city-layout">
   <script defer src="/locations.js"></script>
-  <script defer src="/app.js"></script>
+  <script defer src="/app.js?rev=compact-sticky-nav"></script>
   <script defer src="/copy-preserve.js"></script>
   <script defer src="/page-enhance.js"></script>
   <script defer src="/service-content.js"></script>
@@ -45,6 +50,9 @@
   <script defer src="/review-detail-pass.js?rev=20261217b"></script>
   <script defer src="/flip-copy-final.js?rev=20261217a"></script>
   <script defer src="/seo-final.js?rev=20261217b"></script>
+  <script defer src="/services-cards.js?rev=shared-city-layout"></script>
+  <script defer src="/catalog-flips.js?rev=shared-city-layout"></script>
+  <script defer src="/city-cards.js?rev=noblesville-parcel-plan"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://idealfencellc.com/#business","name":"Ideal Fence LLC","url":"https://idealfencellc.com/","telephone":"+1-765-434-6170","address":{"@type":"PostalAddress","streetAddress":"500 Reynolds Drive","addressLocality":"Kokomo","addressRegion":"IN","postalCode":"46902","addressCountry":"US"},"email":"sales@idealfencellc.com","sameAs":["https://maps.google.com/?cid=8844115001650385511"]},{"@type":"WebPage","@id":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/indiana-fence-company/noblesville-indiana-fence-company/#webpage","url":"https://ideal-fence-experience-mockup.darleneaberin760920.chatgpt.site/indiana-fence-company/noblesville-indiana-fence-company/","name":"Noblesville, Indiana Fence Services | Ideal Fence","description":"Explore fence services and material options for Noblesville, Indiana. Ideal Fence helps plan privacy, gates, installation and the yard you use.","about":{"@id":"https://idealfencellc.com/#business"}}]}</script>
 </head>
 <body>
@@ -61,6 +69,42 @@
     </div>
   </header>
   <main id="main"></main>
+  <template id="noblesville-site-plan">
+    <div class="parcel-site-plan" id="noblesville-parcel-plan">
+      <div class="parcel-plan-header" aria-hidden="true">
+        <span class="parcel-plan-dots"><i></i><i></i><i></i></span>
+        <strong>Parcel plan</strong>
+        <span class="parcel-plan-states"><span>Ground levels</span><span>Route</span><span>Permit &amp; pool</span></span>
+      </div>
+      <svg class="fk-svg" viewBox="0 0 600 400" role="img" aria-label="Plan of a Noblesville yard showing a raised neighboring lot and sightline, the gate and mowing route, and a pool barrier with permit guidance"><defs><pattern id="noblesville-parcel-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern>
+      <pattern id="noblesville-parcel-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="rgba(96,165,250,0.35)" stroke-width="3"/></pattern></defs>
+      <rect width="600" height="400" fill="#0F1A2E"/><rect width="600" height="318" fill="url(#noblesville-parcel-grid)"/>
+      <rect x="0" y="318" width="600" height="82" fill="#1A2436"/><path d="M0 318H600" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+      <path d="M0 359H600" stroke="rgba(234,179,8,0.45)" stroke-width="2" stroke-dasharray="14 12"/>
+      <text x="520" y="390" class="fk-st">STREET</text>
+      <rect class="fk-lot" x="40" y="22" width="520" height="284" rx="6" fill="rgba(34,197,94,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-dasharray="5 6"/>
+      <rect x="260" y="122" width="80" height="28" rx="3" fill="rgba(234,179,8,0.14)" stroke="rgba(234,179,8,0.35)"/>
+      <rect x="230" y="150" width="140" height="104" rx="8" fill="#22314D" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+      <path d="M230 202H370M300 150V254" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+      <text x="300" y="206" class="fk-lb" text-anchor="middle">HOUSE</text>
+      <rect x="400" y="200" width="50" height="118" fill="rgba(255,255,255,0.07)"/>
+      <g fill="rgba(34,197,94,0.55)"><circle cx="110" cy="250" r="14"/><circle cx="140" cy="276" r="9"/><circle cx="500" cy="262" r="16"/></g><g class="fk-g g0"><g fill="none" stroke="rgba(234,179,8,0.35)" stroke-width="1.4"><path d="M600 30C540 60 530 140 560 190S600 260 600 300"/><path d="M600 10C510 50 500 150 530 200S580 280 600 310"/><path d="M600 0C485 40 470 160 500 210S560 300 590 318"/></g>
+      <rect x="568" y="80" width="60" height="70" rx="8" fill="#22314D" stroke="rgba(255,255,255,0.28)"/>
+      <path class="fk-d" d="M230 150H60V40H540V150H370" pathLength="100" stroke="#60A5FA" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="300" cy="136" r="6" fill="#EAB308"/><path class="fk-m" d="M300 136L566 112" stroke="#EAB308" stroke-width="2" stroke-dasharray="6 7"/>
+      <path d="M540 66V150" stroke="#93C5FD" stroke-width="9" stroke-linecap="round" opacity="0.55"/></g><g class="fk-g g1"><path class="fk-d" d="M230 150H60V40H540V150H450" pathLength="100" stroke="#60A5FA" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M410 150H370" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60 150V200M60 236V306" stroke="rgba(96,165,250,0.4)" stroke-width="3" stroke-dasharray="3 5"/>
+      <path d="M450 150A40 40 0 0 0 410 110" fill="none" stroke="#EAB308" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path class="fk-leaf2" style="transform-origin:410px 150px" d="M410 150H450" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+      <path class="fk-m2" d="M430 300V170M430 132V90H120V140" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/></g><g class="fk-g g2"><rect x="410" y="58" width="104" height="54" rx="10" fill="#3B82C4" stroke="#93C5FD" stroke-width="2"/>
+      <path d="M422 78c8-5 16 5 24 0s16 5 24 0 16 5 24 0" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none"/>
+      <path class="fk-d" d="M386 150V102M386 66V40H540V150H370" pathLength="100" stroke="#EAB308" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M386 102A36 36 0 0 0 350 66" fill="none" stroke="#EAB308" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path class="fk-leaf2 fk-leaf-r" style="transform-origin:386px 102px" d="M386 102V66" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(96 70)"><rect width="74" height="92" rx="8" fill="#FFFFFF" opacity="0.92"/><path d="M14 22H60M14 36H60M14 50H46M14 64H54" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="80" r="13" fill="#1D4ED8"/><path d="M54 80l4 4 8-8" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g><g class="fk-tag s0" style="--d:0.2s" transform="translate(372 52)"><rect width="196" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="98" y="19" text-anchor="middle" class="fk-tt">Raised neighbor view</text></g><g class="fk-tag s0" style="--d:0.5s" transform="translate(216 152)"><rect width="229" height="28" rx="14" fill="#EAB308"/><text x="114" y="19" text-anchor="middle" class="fk-tt dk">Sightline from your seat</text></g><g class="fk-tag s0" style="--d:0.7s" transform="translate(66 6)"><rect width="188" height="28" rx="14" fill="#1D4ED8"/><text x="94" y="19" text-anchor="middle" class="fk-tt">Patio screen height</text></g><g class="fk-tag s1" style="--d:0.2s" transform="translate(444 162)"><rect width="113" height="28" rx="14" fill="#EAB308"/><text x="56" y="19" text-anchor="middle" class="fk-tt dk">Gate swing</text></g><g class="fk-tag s1" style="--d:0.5s" transform="translate(205 62)"><rect width="130" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="65" y="19" text-anchor="middle" class="fk-tt">Mowing route</text></g><g class="fk-tag s1" style="--d:0.7s" transform="translate(18 210)"><rect width="163" height="28" rx="14" fill="#1D4ED8"/><text x="82" y="19" text-anchor="middle" class="fk-tt">Reach both sides</text></g><g class="fk-tag s2" style="--d:0.2s" transform="translate(56 170)"><rect width="154" height="28" rx="14" fill="#1D4ED8"/><text x="77" y="19" text-anchor="middle" class="fk-tt">Permit guidance</text></g><g class="fk-tag s2" style="--d:0.5s" transform="translate(397 122)"><rect width="130" height="28" rx="14" fill="#EAB308"/><text x="65" y="19" text-anchor="middle" class="fk-tt dk">Pool barrier</text></g><g class="fk-tag s2" style="--d:0.7s" transform="translate(248 72)"><rect width="105" height="28" rx="14" fill="rgba(17,24,39,0.88)" stroke="rgba(255,255,255,0.55)"/><text x="52" y="19" text-anchor="middle" class="fk-tt">Pool gate</text></g></svg>
+    </div>
+  </template>
   <footer class="footer">
     <div class="wrap footer-grid">
       <div><a class="footer-logo" href="/">Ideal Fence<span>.</span></a><p>Ideal Fence LLC · Kokomo, Indiana</p><a class="text-link light" href="tel:+17654346170">(765) 434-6170</a></div>

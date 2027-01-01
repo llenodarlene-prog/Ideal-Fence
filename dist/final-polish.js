@@ -85,16 +85,6 @@
     const cta=main.querySelector('.service-cta,.p1-cta,.quote-banner')?.closest('section');
     if(faq&&cta&&faq!==cta)cta.before(faq);
     if(city==='kokomo'){
-      const prepare=find('what should you map before a Kokomo fence quote');
-      const routine=find('make the Kokomo yard work for your routine');
-      const facts=routine?.querySelector('.service-facts');
-      const list=prepare?.querySelector('.editorial-steps');
-      if(prepare&&routine&&facts&&list){
-        const rail=document.createElement('div');rail.className='local-prep-rail';list.before(rail);rail.append(list,facts);
-        const useful=routine.querySelector('p:last-of-type')?.textContent.trim();
-        if(useful)prepare.querySelector('.rich-two > div:first-child p.lead')?.insertAdjacentText('beforeend',' '+useful);
-        routine.remove();
-      }
       const mapSection=find('within Kokomo and nearby')||main.querySelector('.with-area-map');
       if(mapSection)mapSection.classList.add('kokomo-map-section');
       const imageSection=find('Kokomo has more than one kind of yard');

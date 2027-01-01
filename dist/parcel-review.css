@@ -1,0 +1,133 @@
+/* Parcel review for the Tipton and Marion city guides. */
+#main .ko-setting.parcel-review {
+  --parcel-review-duration: 5.6s;
+  background: radial-gradient(ellipse at 95% 0%, #17295c, transparent 60%), #0e1523;
+}
+.parcel-review-top { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(1.5rem,4vw,3rem); align-items: center; }
+.parcel-review .local-setting-head { margin: 0; }
+.city-card-theme #main .parcel-review .local-setting-head h2 span {
+  color: inherit; text-decoration: underline var(--yellow) .12em; text-underline-offset: .15em;
+}
+.parcel-review .local-source-link {
+  display: inline-flex; align-items: center; gap: .65rem; padding: .45rem .75rem .45rem .45rem;
+  border: 1px solid #ffffff24; border-radius: .85rem; background: #ffffff0b; color: var(--white); text-decoration: none;
+}
+.parcel-review .local-source-link:hover { border-color: var(--yellow); }
+.parcel-source-copy { font: 700 .84rem/1.3 var(--font-body); }
+.parcel-source-copy small { display: block; color: #b7c2d4; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+.parcel-source-icon, .parcel-review-symbol { display: grid; place-items: center; border-radius: .65rem; flex: none; }
+.parcel-source-icon { width: 2.1rem; aspect-ratio: 1; background: var(--yellow); color: var(--ink); }
+.parcel-source-arrow { color: var(--yellow); }
+.parcel-site-plan {
+  min-width: 0; padding: .65rem; border: 1px solid #ffffff23; border-radius: var(--cards-radius);
+  background: #ffffff0b; box-shadow: 0 1.25rem 2.5rem #11182735;
+}
+.parcel-plan-header { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; padding: .15rem .25rem .65rem; }
+.parcel-plan-header strong { color: #b7c2d4; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.parcel-plan-dots { display: flex; gap: .25rem; }
+.parcel-plan-dots i { width: .38rem; aspect-ratio: 1; border-radius: 50%; background: #ffffff36; }
+.parcel-plan-dots i:first-child { background: var(--yellow); }
+.parcel-plan-states { display: flex; gap: .15rem; margin-inline-start: auto; padding: .18rem; border-radius: 1rem; background: #ffffff12; }
+.parcel-plan-states span { padding: .25rem .45rem; border-radius: inherit; color: #b7c2d4; font-size: .65rem; font-weight: 750; }
+.parcel-plan-states .is-active { background: var(--blue); color: var(--white); }
+.parcel-site-plan svg { display: block; width: 100%; height: auto; border-radius: .8rem; }
+.parcel-photo-frame { overflow: hidden; border-radius: .8rem; background: var(--ink); }
+.parcel-review .parcel-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.parcel-review-image figcaption { margin: .55rem .25rem .1rem; color: #d5dfef; font-size: .75rem; }
+.parcel-photo-plan[data-step="1"] img { transform: scale(1.1); }
+.parcel-photo-plan[data-step="2"] img { transform: scale(1.15); transform-origin: 70% 65%; }
+.parcel-site-plan text { font: 750 12px var(--font-body); fill: var(--white); }
+.parcel-site-plan :is(.fk-st,.fk-lb) { letter-spacing: .12em; fill: #b7c2d4; }
+.parcel-site-plan .fk-tt.dk { fill: var(--ink); }
+.parcel-site-plan :is(.fk-g,.fk-tag) { opacity: 0; }
+.parcel-site-plan[data-step="0"] :is(.g0,.s0),
+.parcel-site-plan[data-step="1"] :is(.g1,.s1),
+.parcel-site-plan[data-step="2"] :is(.g2,.s2) { opacity: 1; }
+.parcel-review-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.7rem,1.4vw,1.2rem); margin-top: 1.6rem; }
+.parcel-review-choice {
+  position: relative; display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-content: start; align-items: center;
+  padding: 1.15rem; border: 1px solid #ffffff24; border-radius: 1rem; overflow: hidden;
+  background: #ffffff0b; color: var(--white); text-align: left; cursor: pointer;
+}
+.parcel-review-choice:hover { border-color: #ffffff60; }
+.parcel-review-choice[aria-pressed="true"] { border-color: #60a5fa88; background: linear-gradient(160deg,#1d4ed852,#1d4ed814); }
+.parcel-review-symbol { width: 2.5rem; aspect-ratio: 1; color: #93c5fd; background: #ffffff13; }
+.parcel-review-choice[aria-pressed="true"] .parcel-review-symbol { background: var(--blue); color: var(--white); }
+.parcel-review-number { position: absolute; top: .55rem; right: .65rem; color: #bac5d7; font-size: .7rem; }
+.parcel-review-choice[aria-pressed="true"] .parcel-review-number { color: var(--yellow); }
+.parcel-review-choice strong { padding-inline-end: .65rem; font: 750 clamp(1rem,1.35vw,1.2rem)/1.2 var(--font-head); }
+.parcel-review-body { grid-column: 1/-1; color: #d5dfef; font-size: .9rem; line-height: 1.65; }
+.parcel-review-choice[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--yellow); transform-origin: left; }
+@media (max-width: 900px) {
+  .parcel-review-top, .parcel-review-cards { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parcel-photo-frame img { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+  .parcel-review-choice { transition: translate .6s cubic-bezier(.16,1,.3,1), background-color .45s, border-color .45s; }
+  .parcel-review-choice[aria-pressed="true"] { translate: 0 -4px; }
+  .parcel-review-cards.is-playing .parcel-review-choice[aria-pressed="true"]::before { animation: ko-highlight-progress var(--parcel-review-duration) linear both; }
+  .parcel-site-plan :is(.fk-g,.fk-tag) { transition: opacity .4s ease; }
+  .parcel-site-plan[data-step="0"] .g0 .fk-d,
+  .parcel-site-plan[data-step="1"] .g1 .fk-d,
+  .parcel-site-plan[data-step="2"] .g2 .fk-d {
+    stroke-dasharray: 100; animation: parcel-draw-plan 1.5s cubic-bezier(.45,0,.2,1) .15s both;
+  }
+  .parcel-site-plan[data-step="0"] .g0 .fk-d2 { animation-delay: .9s; }
+  .parcel-site-plan[data-step="1"] .fk-m, .parcel-site-plan[data-step="2"] .fk-m2 { animation: parcel-plan-route 1.4s linear infinite; }
+  .parcel-site-plan[data-step="2"] .fk-leaf2 { animation: parcel-plan-gate 3.2s cubic-bezier(.45,0,.2,1) .8s infinite; }
+  .parcel-site-plan[data-step="1"] .fk-pins circle {
+    transform-box: fill-box; transform-origin: center; animation: parcel-plan-pin 1.8s ease-in-out infinite;
+  }
+  :is(#westfield-parcel-plan,#noblesville-parcel-plan,#greentown-parcel-plan)[data-step="0"] .fk-m { animation: parcel-plan-route 1.2s linear infinite; }
+  :is(#noblesville-parcel-plan,#walton-parcel-plan)[data-step="1"] .fk-m2 { animation: parcel-plan-route 1.4s linear infinite; }
+  :is(#noblesville-parcel-plan,#walton-parcel-plan)[data-step="1"] .fk-leaf2 { animation: parcel-plan-gate 3.2s cubic-bezier(.45,0,.2,1) .8s infinite; }
+  #walton-parcel-plan[data-step="1"] .fk-leaf-r { animation-name: walton-right-gate; }
+  #westfield-parcel-plan[data-step="2"] .fk-pins circle {
+    transform-box: fill-box; transform-origin: center; animation: parcel-plan-pin 1.8s ease-in-out infinite;
+  }
+  #westfield-parcel-plan[data-step="2"] .fk-d2 { animation-delay: .9s; }
+  #galveston-parcel-plan[data-step="0"] .g0 .fk-m,
+  #galveston-parcel-plan[data-step="2"] .g2 .fk-m { animation: parcel-plan-route 1.2s linear infinite; }
+}
+@keyframes parcel-draw-plan { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes parcel-plan-route { to { stroke-dashoffset: -18; } }
+@keyframes parcel-plan-pin { 50% { transform: scale(1.5); } }
+@keyframes parcel-plan-gate { 45%,65% { transform: rotate(-90deg); } }
+@keyframes walton-right-gate { 45%,65% { transform: rotate(90deg); } }
+
+#main #frankfort-local-review { --parcel-review-duration: 5.2s; }
+#frankfort-local-review .parcel-review-choice { grid-template-columns: minmax(0,1fr); }
+#frankfort-local-review .parcel-review-choice strong { padding-inline-end: 0; }
+#frankfort-local-review .parcel-plan-note { margin: .55rem .25rem 0; color: #b7c2d4; font-size: .75rem; }
+#frankfort-parcel-plan .fk-f { stroke: #60a5fa; stroke-width: 5; }
+#frankfort-parcel-plan .fk-tri { opacity: .35; }
+#frankfort-parcel-plan :is(.fk-tri-p,.fk-sl,.fk-arc,.fk-route) { opacity: 0; }
+#frankfort-parcel-plan .fk-old { opacity: .25; }
+#frankfort-parcel-plan .fk-bed { opacity: .5; }
+#frankfort-parcel-plan .fk-car { opacity: .35; }
+#frankfort-parcel-plan .fk-car-a { transform: translate(558px,340px); }
+#frankfort-parcel-plan .fk-car-b { transform: translate(24px,32px); }
+#frankfort-parcel-plan .fk-leaf { transform-box: view-box; transform-origin: 420px 296px; }
+#frankfort-parcel-plan[data-step="0"] :is(.fk-tri,.fk-sl,.fk-car),
+#frankfort-parcel-plan[data-step="1"] .fk-old,
+#frankfort-parcel-plan[data-step="2"] :is(.fk-arc,.fk-route,.fk-bed) { opacity: 1; }
+#frankfort-parcel-plan[data-step="1"] .fk-f { stroke: #93c5fd; stroke-width: 6; }
+@media (prefers-reduced-motion: no-preference) {
+  #frankfort-parcel-plan :is(.fk-tri,.fk-sl,.fk-old,.fk-route,.fk-arc,.fk-bed,.fk-car) { transition: opacity .6s ease; }
+  #frankfort-parcel-plan[data-step="0"] .fk-tri-p { animation: frankfort-sight-pulse 2s ease-out infinite; }
+  #frankfort-parcel-plan[data-step="0"] .fk-sl { animation: parcel-plan-route 1.2s linear infinite; }
+  #frankfort-parcel-plan[data-step="1"] .fk-f {
+    stroke-dasharray: 100; filter: drop-shadow(0 0 5px #60a5fbb3);
+    animation: parcel-draw-plan 1.4s cubic-bezier(.45,0,.2,1) both;
+  }
+  #frankfort-parcel-plan[data-step="2"] .fk-route { animation: parcel-plan-route 1.4s linear infinite; }
+  #frankfort-parcel-plan[data-step="2"] .fk-leaf { animation: parcel-plan-gate 3.2s cubic-bezier(.45,0,.2,1) infinite; }
+  #frankfort-local-review:has(.parcel-review-cards.is-playing) .fk-car-a { animation: frankfort-main-street 7s linear infinite; }
+  #frankfort-local-review:has(.parcel-review-cards.is-playing) .fk-car-b { animation: frankfort-side-street 7s linear infinite; }
+}
+@keyframes frankfort-sight-pulse {
+  from { opacity: .9; stroke-width: 2; }
+  to { opacity: 0; stroke-width: 12; }
+}
+@keyframes frankfort-main-street { from { transform: translate(640px,340px); } to { transform: translate(-40px,340px); } }
+@keyframes frankfort-side-street { from { transform: translate(24px,-40px); } to { transform: translate(24px,440px); } }
